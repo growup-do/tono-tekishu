@@ -824,6 +824,9 @@ button.go.fude_b{font-weight:800;font-size:1.25em;letter-spacing:.2em}
   filter:drop-shadow(0 .2em .3em rgba(0,0,0,.6));animation:kfudaIn .5s .25s ease-out both}
 @keyframes kfudaIn{from{opacity:0}to{opacity:1}}
 .kido.taiken p{margin-top:1.3em}
+/* Google アナリティクスの断り書き(体験版で番号がある時だけ)。起動の画面のいちばん下に小さく。題字と「体験版」の札には掛からない */
+.kido .ga-kotowari{position:absolute;left:0;right:0;bottom:calc(.7em + env(safe-area-inset-bottom,0px));padding:0 1.2em;text-align:center;
+  font:500 .58em/1.5 var(--go);letter-spacing:.04em;color:rgba(255,226,160,.5);pointer-events:none}
 /* 城の「お助け」の画面。武将1人が札1枚で、横に並べる(3人でも縦に送らない) */
 #ovTut.erabi3{padding:0 0 .62em;flex-direction:column;justify-content:flex-start;background:radial-gradient(ellipse at 50% 25%,#1d2440 0%,#0b0f1d 60%,#05070e 100%)}
 .erabi3 h2{margin:.88em 0 0;text-align:center;font-size:1.9em;font-weight:800;color:#fff6df;text-shadow:0 .12em 0 #000}
@@ -1835,6 +1838,15 @@ function helperNeed(n){return S.helperUsed?HELP_NEED+HELP_STEP*n:HELP_FIRST;}
 /* 体験版の切り替え。体験版の置き場へ出す時だけ、ディレクションの道具が次の1行を書き換える(この行の形は変えない)。体験版は第1〜PLAY_N戦だけ、保存の鍵も別、隠しの入口は閉じる(DEV の扱いが false) */
 var TAIKEN=true;
 var DEV=!TAIKEN;
+/* 遊んだ人数を知るための Google アナリティクス(GA4)。体験版の時だけ使う。測定の番号(G-…)が空の間は、何も読み込まず何も送らない */
+var GA_ID='G-ENBHCBTB08';
+var GA_ON=TAIKEN&&/^G-[A-Z0-9]+$/.test(GA_ID);
+function gaYomu(){if(!GA_ON)return;try{window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments);};
+    gtag('js',new Date());gtag('config',GA_ID,{allow_google_signals:false,allow_ad_personalization_signals:false});
+    var sc=document.createElement('script');sc.async=true;sc.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(GA_ID);sc.onerror=function(){};document.head.appendChild(sc);}catch(e){}}
+/* 出来事を1つ送る。名前と戦の番号だけで、名前や保存の中身は送らない。読み込めなくても(広告除け・オフライン)何も起きない */
+function gaOkuru(name,p){if(!GA_ON||typeof window.gtag!=='function')return;try{window.gtag('event',name,p||{});}catch(e){}}
+gaYomu();
 document.title='殿、敵襲でござる！ '+(TAIKEN?'体験版':'試作版');   /* HTML の題名は版の名を付けない(note のリンクの札は JS を読まないので、体験版に「試作版」と出さないため) */
 var FAST={x:W-88,y:6,w:40,h:40};
 /* 一時停止のボタン(右上の端)。速度のボタンはその左 */
@@ -3115,6 +3127,7 @@ function shuraKiri(n){if(!shuraDekiru(n))return null;var w=el('div','shurak'),k=
   k.appendChild(fu);k.appendChild(sh);w.appendChild(k);w.appendChild(setu);nuri();return w;}
 function shuraIku(n){return !!S.shuraSel&&shuraDekiru(n);}
 function startBattle(n,shura){
+  gaOkuru('stage_start',{stage:n});
   emakiInit();var st=STAGES[n-1];G=null;layout();Object.keys(SIDE).forEach(loadSide);S.owned.forEach(loadUnit);if(n===1)loadUnit('ashigaru');loadArmy(armyOf(n));ieYomu();loadBg(st);ougiYomu(S.helper);ET.boss=bossOf(st)||BOSS.yoshimoto;if(st.boss)loadBoss(bimg(ET.boss.img));
   G={st:st,shura:!!shura&&shuraDekiru(n),mode:'play',units:[null,null,null,null,null,null,null,null],enemies:[],fx:[],dead:[],kills:0,nextPick:10,pickGap:14,later:[],ougi:null,gauge:0,gmax:helperNeed(0),helpN:0,
      fence:{hp:S.cleared>=CASTLE_OPEN?fenceHp(S.fence):0,max:S.cleared>=CASTLE_OPEN?fenceHp(S.fence):0},moat:S.cleared>=CASTLE_OPEN?S.moat:0,t:0,spawnT:.3,spawned:0,wave:1,gapT:0,queue:buildQueue(st),
@@ -5304,6 +5317,7 @@ function loseGrow(){
   return out;
 }
 function finish(win){
+  gaOkuru(win?'stage_clear':'stage_lose',{stage:G.st.n});
   S.senKazu=(S.senKazu||0)+1;   /* 【3】終えた戦の数(絵巻の話の解け方に使う。途中で退いた戦は quitBattle なので数えない) */
   G.mode='cheer';G.win=win;G.cheerT=0;G.newUnit=null;G.newHelper=null;G.debuts=[];
   var grow=win?null:loseGrow();
@@ -5903,7 +5917,8 @@ function showHome(){
     var room=mae.clientWidth-6;if(mei.scrollWidth>room+1)mei.style.fontSize=(room/mei.scrollWidth).toFixed(3)+'em';}
   /* 題字と、城に戻ったときの案内 — 今のまま */
   if(bootTitle){bootTitle=false;var kd=el('div','kido'),kdi=el('img');kdi.alt='殿、敵襲でござる！';kdi.src='img/ui/daiji.png';kd.appendChild(kdi);if(TAIKEN){kd.classList.add('taiken');kd.appendChild(el('span','kfuda','体験版'));}kd.appendChild(el('p',null,'画面を押して始める'));
-    kd.addEventListener('click',function(){kd.classList.add('kieru');setTimeout(function(){if(kd.parentNode)kd.parentNode.removeChild(kd);if(keraiOld()||buguOld())showHome();},400);});o.appendChild(kd);}
+    if(GA_ON)kd.appendChild(el('div','ga-kotowari','遊ばれた回数を知るため、Google アナリティクスを使っています'));
+    kd.addEventListener('click',function(){gaOkuru('game_start');kd.classList.add('kieru');setTimeout(function(){if(kd.parentNode)kd.parentNode.removeChild(kd);if(keraiOld()||buguOld())showHome();},400);});o.appendChild(kd);}
   if(S.shopTut&&S.navTut!=='shop')S.shopTut=false;
   if(helperShin().length||(S.helpers.length>=2&&!S.swapTut))nbO.classList.add('new');   /* 新しく加わった武将の札の赤丸が残っている間は付いたまま */
   if(S.navTut==='kenchiku'&&!nbs.kenchiku.disabled){nbs.kenchiku.classList.add('new');coachHome(o,nbs.kenchiku,function(f){f.appendChild(el('span','mi','城の建築が開いた'));var d=el('div');d.innerHTML='まずは<b>柵を1段</b>築いてみよう';f.appendChild(d);},function(){if(S.navTut){S.navTut='';S.castleTut=true;save();}},showCastle);}
@@ -5944,12 +5959,12 @@ var TAIKEN_E='img/ui/taiken_banner.jpg?v=3',   /* 絵を同じ名で差し替え
 if(TAIKEN){TK_BAN=new Image();TK_BAN.src=TAIKEN_E;}
 function taikenShirase(){var ov=$('ovTaiken');if(!ov){ov=el('div','ov');ov.id='ovTaiken';document.body.appendChild(ov);
     window.addEventListener('resize',function(){if(ov.classList.contains('on'))taikenOokisa(ov);});}
-  ov.innerHTML='';ov.classList.add('on');
+  ov.innerHTML='';ov.classList.add('on');gaOkuru('taiken_banner_view');
   if(!TK_BAN){taikenMoji(ov);return;}
   if(TK_BAN.complete){if(TK_BAN.naturalWidth)taikenE(ov);else taikenMoji(ov);return;}
   TK_BAN.addEventListener('load',function(){if(ov.classList.contains('on')&&!ov.firstChild)taikenE(ov);});
   TK_BAN.addEventListener('error',function(){if(ov.classList.contains('on')&&!ov.firstChild)taikenMoji(ov);});}
-function taikenModoru(ov){var sh=el('div','shita-hari');sh.appendChild(btn('go','城へ戻る',function(){ov.classList.remove('on');}));ov.appendChild(sh);return sh;}
+function taikenModoru(ov){var sh=el('div','shita-hari');sh.appendChild(btn('go','城へ戻る',function(){gaOkuru('taiken_banner_close');ov.classList.remove('on');}));ov.appendChild(sh);return sh;}
 /* 絵の言葉はすべて絵の中(ユーザーの決め)。絵の下の方まで高札と「2倍速」の札が来ているので、「城へ戻る」は絵に重ねず、絵のすぐ下に置く */
 function taikenE(ov){ov.classList.add('e');var w=el('div','tkban'),im=el('img');im.alt='続きは iPhone アプリで';im.src=TK_BAN.src;w.appendChild(im);ov.appendChild(w);
   taikenModoru(ov);taikenOokisa(ov);}
