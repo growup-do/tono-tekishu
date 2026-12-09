@@ -347,6 +347,9 @@ button.shutsujin small{position:absolute;left:50%;top:-.69em;transform:translate
 #ovTaiken .tkz{display:flex;justify-content:center;align-items:flex-end;gap:.6em;margin:.1em 0 .4em}
 #ovTaiken .tkz img{display:block;height:11em;width:auto}
 #ovTaiken .tkz img.kage{height:10em;filter:brightness(0) invert(.42) opacity(.8)}   /* 次の相手の影。輪郭が分かる明るさの灰 */
+#ovTaiken>.tkban{margin:auto auto 0;flex-shrink:0}   /* 絵とボタンをまとめて縦の真ん中へ。絵の幅と高さは taikenOokisa が px で決める。枠では囲まない */
+#ovTaiken>.tkban img{display:block;border-radius:.25em;box-shadow:0 .3em 1em rgba(0,0,0,.65)}
+#ovTaiken.e>.shita-hari{margin-top:.5em}
 #ovIroMihon .iromihon{display:grid;grid-template-columns:repeat(3,1fr);gap:.4em .3em}
 #ovIroMihon .im{display:grid;grid-template-columns:1fr 1fr;align-items:end;justify-items:center;background:rgba(70,90,70,.55);border-radius:.4em;padding:.3em .2em .2em}
 #ovIroMihon .im img{width:100%;max-height:5.2em;object-fit:contain}
@@ -2221,7 +2224,8 @@ var STAGES=SEN.map(function(r,i){var o={n:i+1,name:r[0],tm:r[1].charAt(0),wx:r[1
 var ARMY_RE=new RegExp('^e_('+SHOU.map(function(c){return c.army.replace('_','');}).filter(function(a,i,l){return a&&l.indexOf(a)===i;}).join('|')+')_');
 function shouOf(n){for(var i=0;i<SHOU.length;i++)if(n>=SHOU[i].from&&n<=SHOU[i].to)return SHOU[i];return SHOU[SHOU.length-1];}
 /* 遊べる戦の数。表はこの先まであるが、中身ができるまでは戦の一覧で「支度中」にする。開発用: ?upto=30 で先まで遊べる(試走と確かめ用) */
-var PLAY_N=TAIKEN?10:40;   /* 体験版は第10戦まで */
+var HONPEN_N=40;   /* アプリ(作業場の版)で今遊べる戦の数 */
+var PLAY_N=TAIKEN?10:HONPEN_N;   /* 体験版は第10戦まで */
 if(DEV){var upto=/[?&]upto=(\d+)/.exec(window.location?window.location.search:'');if(upto)PLAY_N=Math.min(STAGES.length,+upto[1]);}
 /* 負けたときのヒント。HINT=ステージごとの一言(手で書く)。hintFor が、おすすめの構成・道具・一言の3行を作る */
 var HINT={
@@ -5933,12 +5937,31 @@ function coachSwap(o,nb){
 function taikenMadaMiseru(){if(!TAIKEN||S.cleared<PLAY_N||S.taikenMita)return;var o=$('ovHome');if(!o.classList.contains('on'))return;   /* 城を離れたら、次に城へ戻った時に出す */
   if(o.querySelector('.tsutohajime,.hmado')||document.querySelector('.ov.on:not(#ovHome)')){setTimeout(taikenMadaMiseru,600);return;}   /* ほかの案内や画面が出ている間は待つ(重ねない) */
   S.taikenMita=1;save();taikenShirase();}
-function taikenShirase(){var ov=$('ovTaiken');if(!ov){ov=el('div','ov');ov.id='ovTaiken';document.body.appendChild(ov);}
-  ov.innerHTML='';var p=panel(ov,'続きは iPhone アプリで');
+/* 体験版の続きの知らせ(ユーザーの決め 2026-12-09)。広告バナーの絵1枚(縦長 2:3)と「城へ戻る」だけ。
+   絵は体験版の時だけ読む(TK_BAN)。絵が読めない時(まだ置いていない時も)は、短い知らせの文(taikenMoji)に戻る */
+var TAIKEN_E='img/ui/taiken_banner.jpg?v=3',   /* 絵を同じ名で差し替えたら ?v= の数を上げる(端末に残った古い絵を使わせないため) */
+  TK_BAN=null;
+if(TAIKEN){TK_BAN=new Image();TK_BAN.src=TAIKEN_E;}
+function taikenShirase(){var ov=$('ovTaiken');if(!ov){ov=el('div','ov');ov.id='ovTaiken';document.body.appendChild(ov);
+    window.addEventListener('resize',function(){if(ov.classList.contains('on'))taikenOokisa(ov);});}
+  ov.innerHTML='';ov.classList.add('on');
+  if(!TK_BAN){taikenMoji(ov);return;}
+  if(TK_BAN.complete){if(TK_BAN.naturalWidth)taikenE(ov);else taikenMoji(ov);return;}
+  TK_BAN.addEventListener('load',function(){if(ov.classList.contains('on')&&!ov.firstChild)taikenE(ov);});
+  TK_BAN.addEventListener('error',function(){if(ov.classList.contains('on')&&!ov.firstChild)taikenMoji(ov);});}
+function taikenModoru(ov){var sh=el('div','shita-hari');sh.appendChild(btn('go','城へ戻る',function(){ov.classList.remove('on');}));ov.appendChild(sh);return sh;}
+/* 絵の言葉はすべて絵の中(ユーザーの決め)。絵の下の方まで高札と「2倍速」の札が来ているので、「城へ戻る」は絵に重ねず、絵のすぐ下に置く */
+function taikenE(ov){ov.classList.add('e');var w=el('div','tkban'),im=el('img');im.alt='続きは iPhone アプリで';im.src=TK_BAN.src;w.appendChild(im);ov.appendChild(w);
+  taikenModoru(ov);taikenOokisa(ov);}
+/* 絵の大きさは高さで決める(px。% 幅は使わない)。ボタンの分を除いて、送らずに全体が見える大きさ */
+function taikenOokisa(ov){var w=ov.querySelector('.tkban'),im=w&&w.querySelector('img');if(!im)return;var r=TK_BAN.naturalHeight/TK_BAN.naturalWidth||1.5,
+    sh=ov.querySelector('.shita-hari'),h=Math.floor(Math.max(200,Math.min(ov.clientHeight-40-(sh?sh.offsetHeight:0),(ov.clientWidth-24)*r)));
+  im.style.height=h+'px';im.style.width=Math.floor(h/r)+'px';}
+function taikenMoji(ov){ov.classList.remove('e');var p=panel(ov,'続きは iPhone アプリで');
   var e=el('div','tkz'),a=el('img');a.alt='';a.src='img/tono_win.png';e.appendChild(a);var b=el('img','kage');b.alt='';b.src='img/dosan.png';e.appendChild(b);p.appendChild(e);
   p.appendChild(el('div','box','体験版は第'+kanNum(PLAY_N)+'戦まで。第'+kanNum(PLAY_N+1)+'戦から先(美濃の蝮・斎藤道三との戦いなど)は、iPhone アプリで遊べるよう制作中でござる。'));
   p.appendChild(el('div','box','勝った戦は「修羅」(敵が強く、小判が増える)でも遊べます。家来を育てて、腕を磨いてお待ちくだされ。'));
-  var sh=el('div','shita-hari');sh.appendChild(btn('go','城へ戻る',function(){ov.classList.remove('on');}));ov.appendChild(sh);ov.classList.add('on');}
+  taikenModoru(ov);}
 /* 戦を選ぶ小窓。閉じるのは × だけ(外側を押しても Esc でも閉じない)。戦いを押すと、その戦いを選んで小窓を閉じる(すぐには始めない) */
 function showStageList(){
   var o=$('ovHome'),m=el('div','hmado'),p=panel(m,'戦を選ぶ');sakujiNi(p.querySelector('h2'),'daiji_ikusa_erabu');
