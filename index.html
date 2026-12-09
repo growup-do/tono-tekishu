@@ -814,6 +814,13 @@ button.go.fude_b{font-weight:800;font-size:1.25em;letter-spacing:.2em}
 .kido img{width:20em;max-width:calc(100% - 1.2em);filter:drop-shadow(0 .25em .38em rgba(0,0,0,.7));animation:daijiIn .5s ease-out both}
 .kido p{margin:1.6em 0 0;padding-left:.25em;font:700 .82em var(--go);letter-spacing:.25em;color:#ffe2a0;animation:tenmetsu 1.6s ease-in-out infinite}
 @keyframes tenmetsu{50%{opacity:.35}}
+/* 体験版の札(題字の下)。小札の絵(戦の上の帯と同じ、金の縁に紺の青海波)を枠にする。動きは透明度だけ(transform を使う題字の絵とは別の要素) */
+.kido .kfuda{display:block;width:max-content;margin:.5em auto 0;height:2.1em;line-height:2.05em;padding:0 .35em 0 .6em;
+  font:900 1.08em/2.05em var(--min);letter-spacing:.32em;color:#ffe2a0;text-shadow:0 .08em .12em rgba(0,0,0,.85);
+  border-style:solid;border-width:0 1.95em 0 2.06em;border-image:url(img/ui/kofuda.png) 0 73 0 77 fill / 0 1.95em 0 2.06em stretch;
+  filter:drop-shadow(0 .2em .3em rgba(0,0,0,.6));animation:kfudaIn .5s .25s ease-out both}
+@keyframes kfudaIn{from{opacity:0}to{opacity:1}}
+.kido.taiken p{margin-top:1.3em}
 /* 城の「お助け」の画面。武将1人が札1枚で、横に並べる(3人でも縦に送らない) */
 #ovTut.erabi3{padding:0 0 .62em;flex-direction:column;justify-content:flex-start;background:radial-gradient(ellipse at 50% 25%,#1d2440 0%,#0b0f1d 60%,#05070e 100%)}
 .erabi3 h2{margin:.88em 0 0;text-align:center;font-size:1.9em;font-weight:800;color:#fff6df;text-shadow:0 .12em 0 #000}
@@ -5891,7 +5898,7 @@ function showHome(){
     /* 戦の名前が札からはみ出すときは、字を縮める */
     var room=mae.clientWidth-6;if(mei.scrollWidth>room+1)mei.style.fontSize=(room/mei.scrollWidth).toFixed(3)+'em';}
   /* 題字と、城に戻ったときの案内 — 今のまま */
-  if(bootTitle){bootTitle=false;var kd=el('div','kido'),kdi=el('img');kdi.alt='殿、敵襲でござる！';kdi.src='img/ui/daiji.png';kd.appendChild(kdi);kd.appendChild(el('p',null,'画面を押して始める'));
+  if(bootTitle){bootTitle=false;var kd=el('div','kido'),kdi=el('img');kdi.alt='殿、敵襲でござる！';kdi.src='img/ui/daiji.png';kd.appendChild(kdi);if(TAIKEN){kd.classList.add('taiken');kd.appendChild(el('span','kfuda','体験版'));}kd.appendChild(el('p',null,'画面を押して始める'));
     kd.addEventListener('click',function(){kd.classList.add('kieru');setTimeout(function(){if(kd.parentNode)kd.parentNode.removeChild(kd);if(keraiOld()||buguOld())showHome();},400);});o.appendChild(kd);}
   if(S.shopTut&&S.navTut!=='shop')S.shopTut=false;
   if(helperShin().length||(S.helpers.length>=2&&!S.swapTut))nbO.classList.add('new');   /* 新しく加わった武将の札の赤丸が残っている間は付いたまま */
