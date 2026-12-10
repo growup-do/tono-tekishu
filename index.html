@@ -169,7 +169,8 @@ button.shutsujin small{position:absolute;left:50%;top:-.69em;transform:translate
 .grid button{margin:0;font-size:.74em;padding:.5em .55em;line-height:1.45;height:auto;white-space:normal;text-align:left;text-shadow:none;border-image:none;border:.09em solid #a8873f;border-radius:.3em;background:rgba(14,22,46,.86)}
 .grid button{position:relative;padding:.45em .5em .45em .55em}
 .grid button .nm{display:block;font-weight:700;color:#f3ead8}
-.grid button.done .nm{padding-right:1.1em}
+.grid button.done .nm{padding-right:1.9em}
+.grid button.done.han2 .nm{padding-right:3.75em}
 .grid button .chips{display:block;margin:.15em 0 0;text-align:left}
 .grid button .sam{position:relative;display:block;height:6.2em;margin:0 0 .3em;border-radius:.2em;overflow:hidden;background:#233 center 62%/cover no-repeat;box-shadow:inset 0 0 0 .08em rgba(0,0,0,.5)}
 .grid button .sam.yoru::before{content:'';position:absolute;inset:0;background:rgba(8,14,48,.5)}
@@ -186,7 +187,12 @@ button.shutsujin small{position:absolute;left:50%;top:-.69em;transform:translate
 .grid button:disabled .sam{filter:grayscale(1) brightness(.6)}
 .grid button .chip{font-size:.78em;margin:0 .1em 0 0}
 .grid button.done{border-color:#5d8a5a}
-.grid button.done::after{content:'済';position:absolute;right:.45em;bottom:.45em;font-size:.8em;font-weight:700;color:#9fdc8a}
+.grid button .han{position:absolute;right:.3em;bottom:.3em;display:flex;gap:.12em;pointer-events:none}   /* 判子(済・修羅) */
+.grid button .hanko{width:1.7em;height:1.7em;box-sizing:border-box;display:flex;align-items:center;justify-content:center;flex-shrink:0;font:900 .95em/1 var(--min);color:#fff3e6}
+.grid button .hanko.sumi{border-radius:50%;background:#c8341c;border:.1em solid #ffd2b0;box-shadow:inset 0 0 0 .08em #8a1a0c,0 .06em .18em rgba(0,0,0,.6);transform:rotate(-8deg)}
+.grid button .hanko.shura{border-radius:.18em;background:#7c0f1c;border:.1em solid #ffb0a0;box-shadow:inset 0 0 0 .08em #4a0610,0 .06em .18em rgba(0,0,0,.6);font-size:.66em;width:2.5em;height:2.5em;letter-spacing:-.05em;writing-mode:vertical-rl;transform:rotate(6deg)}
+.grid button .hanko.e{border:0;background:none;box-shadow:none;transform:none}
+.grid button .hanko.e img{display:block;width:100%;height:100%;object-fit:contain}
 .grid button:disabled{opacity:.35}
 .grid button.next{background:rgba(74,58,20,.9);border-color:#ffe27a;box-shadow:0 0 .5em rgba(255,226,122,.45)}
 .btnrow{display:grid;grid-template-columns:1fr 1fr;gap:0 .3em;flex-shrink:0}
@@ -369,7 +375,7 @@ button.shutsujin small{position:absolute;left:50%;top:-.69em;transform:translate
 #ovIroMihon .imr.yoko i{border-radius:.4em;padding:.2em}
 #ovIroMihon .imr.yoko span{display:block;font:700 .58em var(--go);color:#fff;text-shadow:0 1px 2px #000;text-align:center}
 .shurak.shura .setu{color:#ffc8b8}
-.sam .srk{position:absolute;left:.15em;top:.15em;width:1.35em;height:1.35em;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#b8200f;border:.08em solid #ffd8a0;color:#fff0e0;font:900 .72em/1 var(--min);z-index:2}
+.shurak .shurain{display:inline-block;padding:.28em 1.1em;border:.1em solid #ffd56a;border-radius:.45em;background:linear-gradient(#cf3a22,#7a140a);color:#fff0e0;font:800 .92em/1 var(--go);letter-spacing:.3em;text-indent:.3em;box-shadow:0 0 .7em rgba(230,70,40,.55),0 .15em .4em rgba(0,0,0,.5)}
 #ovKura .kakunin button.nakamib{width:auto;height:auto;margin:.5em auto 0;padding:.3em .4em;border:0;background:none;box-shadow:none;font:800 .78em/1.2 var(--go);color:#ffe2a0;text-decoration:underline;text-underline-offset:.2em}
 /* 蔵の中身の一覧(2026-12-09)。枠は外の1つだけ。武具の絵を大きく、数と割合は格の色で */
 #ovKura .nakami{position:absolute;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.78);container-type:size}
@@ -657,6 +663,8 @@ button.shutsujin small{position:absolute;left:50%;top:-.69em;transform:translate
 .bsho .ikusa{display:flex;align-items:baseline;gap:.45em;font:800 .8em var(--go);letter-spacing:.12em;color:#ffe2a0;text-shadow:0 .06em .2em #000}
 .bsho .ikusa b{font:900 1.7em var(--min);letter-spacing:.06em;color:#fff6df;text-shadow:0 0 .2em #000,0 0 .4em #000}
 .bsho .ue .shiru img{width:1.75em;height:1.75em}
+.bsho .ikusa .bsr{align-self:center;padding:.18em .55em;border:.1em solid #ffd56a;border-radius:.4em;background:linear-gradient(#cf3a22,#7a140a);color:#fff0e0;font:800 .9em/1 var(--go);letter-spacing:.2em;text-indent:.2em;box-shadow:0 0 .5em rgba(230,70,40,.55)}   /* 修羅の印(武将の扉絵) */
+.bsho .bsrsetu{position:absolute;left:50%;bottom:100%;margin-bottom:0;transform:translateX(-50%);z-index:2;font:700 .7em/1.1 var(--go);color:#ffc8b8;text-align:center;white-space:nowrap;width:max-content;text-shadow:0 .08em .2em #000,0 0 .3em #000;pointer-events:none}
 /* 真ん中: 立ち絵と名前 */
 .bsho .butai{position:relative;flex:1;min-height:0;width:100%}
 .bsho .yuka{position:absolute;left:50%;bottom:7.4em;width:16em;height:2.9em;margin-left:-8em;border-radius:50%;background:radial-gradient(ellipse,var(--hika) 0%,transparent 70%)}
@@ -1454,7 +1462,6 @@ svg.shirushi{display:block;width:.9em;height:.9em;fill:currentColor;stroke:curre
 /* 50章の追補: 武将の戦の天守。空に家の色(JS が色を入れる)。札は家の色の地に朱と金の縁、左上に「武将の戦」。小さな絵の武将は大きく、家の光で縁取る */
 #ovHome.tenshu .bossora{position:absolute;left:0;right:0;top:0;height:26%;pointer-events:none}
 .ikf.bossen{background:linear-gradient(180deg,var(--bc2),var(--bc1) 55%,#0d0805);box-shadow:inset 0 0 0 .1em #ffd56a,inset 0 0 0 .22em #b3261a,0 0 .9em rgba(var(--bhika),.55),0 .25em .6em rgba(0,0,0,.6)}
-.ikf .bsen{position:absolute;left:.7em;top:-.62em;padding:.08em .6em;border-radius:.56em;white-space:nowrap;z-index:1;font:800 .64em var(--go);letter-spacing:.2em;color:#fff;background:linear-gradient(#d3412f,#9a2416);box-shadow:0 0 0 .1em #ffd56a;pointer-events:none}
 .ikf .e.bossen{box-shadow:inset 0 0 0 .1em #ffd56a}
 .ikf .e.bossen::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,rgba(var(--bhika),.35),rgba(var(--bhika),0) 70%);pointer-events:none}
 .ikf .e.bossen img.sho{height:86%!important;bottom:6%;z-index:1;filter:drop-shadow(0 0 .25em rgba(var(--bhika),.95)) drop-shadow(0 .15em .15em rgba(0,0,0,.6))}
@@ -1464,6 +1471,76 @@ svg.shirushi{display:block;width:.9em;height:.9em;fill:currentColor;stroke:curre
 .ikf .mae{padding-top:.9em}
 .ikf .mae .no{font-size:.66em}
 .ikf button.shutsujin{height:3.2em}
+/* 出陣の札の上の段に「第○戦」と「ふつう | 修羅」(ユーザーの注文 2026-12-09)。切り替えの高さ(32px 以上)の分だけ札を上へ伸ばす(下の端は動かさない) */
+.ikf{height:7.75em}
+.ikf .mae{padding-top:.95em}
+.ikf button.shutsujin{height:3em}
+.ikf .mae .ue{display:flex;align-items:center;justify-content:space-between;gap:.3em;width:100%;box-sizing:border-box;padding:0 0 0 .3em}
+.ikf .mae .ue .no{margin-right:0;white-space:nowrap;letter-spacing:.18em}
+.ikf .hsk{display:flex;flex-shrink:0;border:.08em solid #c9a24a;border-radius:.4em;overflow:hidden;box-shadow:0 .1em .3em rgba(0,0,0,.5)}
+.ikf .hsk button{width:auto;min-width:3.7em;height:2.5em;margin:0;padding:0 .42em;border:0;border-image:none;border-radius:0;background:rgba(20,14,10,.9);box-shadow:none;
+  font:800 .78em/1 var(--go);letter-spacing:.04em;color:#bfb196;text-shadow:none}
+.ikf .hsk button+button{border-left:.08em solid rgba(201,162,74,.55)}
+.ikf .hsk button.on{background:linear-gradient(#ecc96e,#b8862a);color:#2a1608}
+.ikf .hsk button.sr.on{background:linear-gradient(#cf3a22,#7a140a);color:#fff0e0}
+.ikf .hsk button.sr.new:not(.on){color:#ffb4a0;box-shadow:inset 0 0 .6em rgba(255,90,60,.55)}
+.ikf .hsk button.dame{background:rgba(48,44,40,.92);color:#6d665c;cursor:default}
+.ikf.shura{box-shadow:inset 0 0 0 .1em #ffb08a,inset 0 0 0 .22em #9a2416,0 0 .8em rgba(230,70,40,.6),0 .25em .6em rgba(0,0,0,.6)}
+.ikf.shura .mae .no{color:#ffb4a0}
+/* 灰色の修羅を押した時の短い知らせ(札の上に出て、少しで消える。動きは透明度だけ) */
+.ikf .hskw{position:absolute;left:.4em;right:.4em;bottom:calc(100% + .7em);z-index:3;padding:.5em .6em;border:.1em solid #ffd56a;border-radius:.5em;
+  background:rgba(70,18,10,.94);font:700 .74em/1.3 var(--go);color:#fff0e0;text-align:center;opacity:0;transition:opacity .2s;pointer-events:none}
+.ikf .hskw.on{opacity:1}
+/* 出陣の札の右側の上下の空きを揃える(ユーザーの指摘 2026-12-09「上の方、空いててバランスおかしい」)。
+   上だけの余白(.95em)をやめ、上と下に同じ余白。段の間は space-between で均等。空いた分で出陣を少し高くする。
+   上の段の切り替えに、右上の小札(もう一度など)が掛からないよう、小札と「武将の戦」を少し上へ出す */
+.ikf .mae{padding:.33em .15em .33em .3em}
+.ikf .mae .mei{margin-top:0}
+.ikf button.shutsujin{height:3.15em;margin-top:0}
+.ikf .tag{top:-1.15em}
+.ikf .hskw{bottom:calc(100% + 1.3em)}
+/* 切り替えの縦を抑える(ユーザーの注文 2026-12-09「縦幅をもっと抑えて」。2.5em → 1.7em、375 の幅で約22px)。
+   押せる広さは、ボタンの上下に見えない当たり(::after)を足して補う。そのため .hsk の overflow:hidden をやめ、角はボタンごとに丸める。
+   空いた分で出陣を 3.4em にし、上下の余白は .33em のまま揃える */
+.ikf .hsk{overflow:visible}
+.ikf .hsk button{position:relative;height:1.7em;display:flex;align-items:center;justify-content:center;gap:.25em}
+.ikf .hsk button:first-child{border-radius:.32em 0 0 .32em}
+.ikf .hsk button:last-child{border-radius:0 .32em .32em 0}
+.ikf .hsk button::after{content:'';position:absolute;left:0;right:0;top:-.45em;bottom:-.45em}
+.ikf button.shutsujin{height:3.4em}
+/* その戦に勝った印: 朱の丸い判子(字は無し)。金の地にも朱の地にも見えるよう、淡い金の縁を付ける */
+/* 勝ちの印は、金の「勝」の判子(ユーザーの決定 2026-12-09「勝の判子がいい」)。地は濃い墨の角丸、縁と字は金。
+   金の地(ふつうを選んだ時)・朱の地(修羅を選んだ時)・暗い地(選んでいない方)のどれでも、墨の地の上の金の字として読める */
+.ikf .hsk .kc{flex-shrink:0;display:flex;align-items:center;justify-content:center;width:1.22em;height:1.22em;box-sizing:border-box;border-radius:.22em;
+  background:#1e1208;border:.08em solid #e8c066;color:#ffd977;font:900 .9em/1 var(--min);font-style:normal;letter-spacing:0;box-shadow:0 .05em .15em rgba(0,0,0,.6)}
+.ikf .hsk button{padding:0 .34em;gap:.22em}
+/* 切り替えを札の上の縁に出す(ユーザーの見本 2026-12-10「ボタンのレイアウト、このようにして」)。
+   「ふつう | 修羅」は札の中の段から出し、上の縁にまたがせる(上の6割ほどが札の外)。左の端は右の列(出陣の列)の左の端に揃える。
+   札の中の右は「第○戦」・戦の名・出陣の3段を真ん中寄せ。空いた分は出陣と戦の名を大きくするのに使う。
+   上下の空きを揃える決まりは続ける: 切り替えの下の端から「第○戦」まで と 出陣の下の端から札の縁まで を同じにする */
+.ikf .hsk{position:absolute;left:5.32em;top:-1em;z-index:2}
+.ikf .hsk button{font-size:.85em;height:1.75em;min-width:3.6em;padding:0 .4em}
+.ikf .hsk .kc{font-size:.86em}
+.ikf .mae{padding:.94em .15em .33em .3em}
+.ikf .mae .no{font-size:.7em;letter-spacing:.3em;margin-right:-.3em}
+.ikf .mae .mei{font-size:1.08em}
+.ikf button.shutsujin{height:3.7em}
+.ikf .hskw{bottom:calc(100% + 1.75em)}
+/* 札の言葉「武将来襲！」は、題字(斜め)で出す。前の小さな朱の札(.bsen)は使わない(2026-12-10) */
+.ikf .raishu{position:absolute;left:-2em;top:-1.7em;width:6em;height:2em;z-index:4;display:flex;align-items:center;justify-content:center;transform:rotate(-10deg);pointer-events:none}   /* 題字「武将来襲！」。右上がり10度、札の左へはみ出す */
+.ikf .raishu img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 .06em #000) drop-shadow(0 .08em .12em rgba(0,0,0,.75))}
+.ikf .raishu .ji{padding:.14em .5em .12em;border-radius:.5em;white-space:nowrap;font:900 .82em/1.15 var(--min);letter-spacing:.06em;color:#fff;background:linear-gradient(#d3412f,#9a2416);box-shadow:0 0 0 .12em #ffd56a,0 .15em .3em rgba(0,0,0,.6);text-shadow:0 .06em .1em rgba(0,0,0,.6)}
+/* 修羅の時は札の地を深い朱に(ユーザーの注文 2026-12-10「ふつうと修羅でボタンの背景色を変えて、はっきり切り替わりがわかるようにして」)。
+   札の地は ::before の朱の層、出陣の印は ::before に朱の版の絵(btn_tsujo_shura.png。元の絵の紺だけを点ごとに朱へ替えた物で、金の縁はそのまま)を重ね、
+   どちらも透明度だけを .2 秒で替える(地の色は変わり方を動かせないため)。武将の戦の家の色の地より前に出す。灰色の修羅(選べない戦)では .shura が付かない */
+.ikf::before{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,#6e1a12,#3a0907 60%,#1e0403);opacity:0;transition:opacity .2s;pointer-events:none}
+.ikf.shura::before{opacity:1}
+.ikf>.mae{position:relative}
+.ikf button.shutsujin::before{content:'';position:absolute;left:-1.15em;right:-1.05em;top:0;bottom:0;border-style:solid;border-width:0 1.05em 0 1.15em;border-image:url(img/ui/btn_tsujo_shura.png) 0 34 0 37 fill / 0 1.05em 0 1.15em stretch;opacity:0;transition:opacity .2s;pointer-events:none}
+.ikf.shura button.shutsujin::before{opacity:1}
+.ikf button.shutsujin>b,.ikf button.shutsujin>.hana{position:relative;z-index:1}
+.ikf.shura .hsk button.sr.on{background:linear-gradient(#ff6a3c,#c4260c);color:#fff;box-shadow:inset 0 0 0 .1em #ffe2a0}   /* 切り替えの「修羅」が朱の地に溶けないよう、明るい朱に金の縁 */
+.ikf.shura .hsk{border-color:#ffd56a}
 /* 46章: 戦の前の画面に、武将の大きな絵(img/ui/oki_<名>.png 720×960、地は透明)。大きな絵がある時は .bsho に oki が付き、前の小さな立ち絵と床の光は隠す。
    字と札は画面の大きさに合わせて伸び縮みさせる(前は 16px に決めていたので、幅の広い窓では字とボタンが小さかった) */
 .bsho{font-size:1em}
@@ -1608,6 +1685,14 @@ svg.shirushi{display:block;width:.9em;height:.9em;fill:currentColor;stroke:curre
 .niwa .ke .aruki::before{content:'';position:absolute;left:50%;bottom:-.12em;width:2.4em;height:.55em;margin-left:-1.2em;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.5),rgba(0,0,0,0) 70%)}
 .niwa .ke.goku .aruki::after{content:'';position:absolute;left:50%;bottom:-.2em;width:2.6em;height:.7em;margin-left:-1.3em;border-radius:50%;box-shadow:0 0 0 .08em #f5cf6a,0 0 .4em .05em rgba(255,206,90,.75);pointer-events:none}
 .niwa .ke.goku.d3 .aruki::after{box-shadow:0 0 0 .08em #f5cf6a,0 0 .45em .08em rgba(255,206,90,.75);outline:.07em solid #f5cf6a;outline-offset:.14em}
+/* 金の輪(と足もとの影)は絵の後ろに敷く(ユーザーの指摘 2026-12-10)。::after は中身の後に描かれるので、重なりの順を数で決める。
+   家来の画面: 輪(.wa)と広がる輪(.hiro)は z 0 で .ug より前に置き、.ug は z を付けない(付けると気の mix-blend-mode が背景と混ざらなくなる)。光の粒と帯は z 2。
+   ホーム: 影と輪は z 0、絵(止まっている時は img、歩く時は .muki)は z 1 */
+.kerai .hon .eb .wa,.kerai .hon .eb .hiro{z-index:0}
+.kerai .hon .eb .kkira,.kerai .hon .eb .obi3{z-index:2}
+.niwa .ke::before,.niwa .ke::after,.niwa .ke .aruki::before,.niwa .ke .aruki::after{z-index:0}
+.niwa .ke img{position:relative;z-index:1}
+.niwa .ke .muki{z-index:1}
 .niwa .ke.aruku img{animation:aruku .5s ease-in-out infinite}   /* 歩く間: 小さく上下し、左右に少し傾く(足のこまが無いので、体のゆれで歩いて見せる) */
 @keyframes aruku{0%,100%{translate:0 0;rotate:-2.5deg}25%{translate:0 -.2em;rotate:0deg}50%{translate:0 0;rotate:2.5deg}75%{translate:0 -.2em;rotate:0deg}}
 .niwa .ke .atari{position:absolute;left:50%;bottom:0;width:100%;height:100%;min-width:44px;min-height:44px;transform:translateX(-50%);margin:0;padding:0;border:none;background:none;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -1908,7 +1993,7 @@ var DEBUT={
  hime:{line:'「皆の者、わたくしが支えます」',sk:'祈り: 全員の体力を大きく回復し、倒れた家来も復帰させる',wx:''},
  kiba:{line:'「一番槍、いただく！」',sk:'大突撃: 戦場の敵すべてを蹴散らす',wx:'雨と雪は苦手'},
  teppo:{line:'「狙いは外しませぬ」',sk:'三段撃ち: 正面の敵すべてに3連射',wx:'夜と雨は苦手'},
- daiku:{line:'「柵なら任せな、殿」',sk:'突貫工事: 柵を大きくして張り直し、堀も1段掘る',wx:''},
+ daiku:{line:'「柵なら任せな、殿」',sk:'突貫工事: 柵を固め(この戦のあいだ続く)、堀を1段掘る。使うたびに重なる',wx:''},
  gunshi:{line:'「策は、すでに成っております」',sk:'計略: 敵すべての動きを止め、全員の技を早める',wx:'霧が得意'},
  ozutsu:{line:'「耳をふさいでくだされ！」',sk:'轟砲: 敵がいちばん固まった所に特大の砲撃',wx:'夜と雨は苦手'},
  sohei:{line:'「御仏の加護を、殿に」',sk:'仁王立ち: 敵を引きつけ、受ける痛手を半分にする',wx:''},
@@ -1929,6 +2014,8 @@ var ET={
  takeba:{ch:'竹',name:'竹束兵',sh:56,hp:150,atk:8,spd:16,r:13,range:0,cd:1.1,take:.25},   /* 竹束で矢と弾を防ぐ(take=弓・鉄砲・手裏剣・鷹から受ける痛手の割合)。前の家来の刀や槍はそのまま通る。第21戦から */
  ichiryo:{ch:'具',name:'一領具足',sh:48,hp:58,atk:8,spd:24,r:11,range:0,cd:1,oki:.4},   /* 倒れて OKI.sec 秒後に一度だけ起き上がる(体力 oki 割)。火か毒が回っている間に倒すと起きない。第31戦から */
  hata:{ch:'旗',name:'旗持ち',sh:60,hp:46,atk:5,spd:17,r:11,range:0,cd:1.2,hata:1},   /* 旗の周り(HATA.r)の敵は攻撃と足が上がる。自分は弱く遅い。第36戦から */
+ akazona:{ch:'赤',name:'赤備え',sh:60,hp:76,atk:10,spd:50,r:12,range:0,cd:1,totsu:1},   /* 武田の赤備え。列になって駆け込み、最初に当たった柵か家来へは重い一撃(TOTSU)。一撃の後はふつうの騎馬。第51戦から */
+ haze:{ch:'爆',name:'爆ぜ兵',sh:46,hp:34,atk:8,spd:30,r:11,range:0,cd:1,haze:1},   /* 家来か柵に届くと、火縄が燃える間(HAZE.tame 秒)止まってから爆ぜる。届く前に倒すと、その場で爆ぜて周りの敵を巻き込む。火が付いても爆ぜる。第46戦から */
  nerai:{ch:'狙',name:'狙い鉄砲',sh:46,hp:40,atk:22,spd:20,r:11,range:300,cd:4.6,nerai:1},   /* 遠く(range)で止まり、いちばん Lv の高い家来に狙いを付けて(NERAI.aim 秒、照準が見える)重い一発を撃つ。第41戦から */
  suigun:{ch:'水',name:'水軍兵',sh:46,hp:44,atk:8,spd:21,r:11,range:150,cd:3,horo:1},   /* 焙烙玉を投げる(horo)。落ちた所の周りの家来にも痛手(HORO)。第26戦から */
  mid:{ch:'将',name:'中ボス',sh:76,hp:750,atk:20,spd:18,r:18,range:0,cd:1.1},
@@ -2106,7 +2193,9 @@ var BOSS={yoshimoto:ET.boss,
  motonari:{ch:'毛',name:'毛利元就',sh:84,hp:2800,atk:15,spd:12,r:28,range:0,cd:1.2},
  motochika:{ch:'元',name:'長宗我部元親',sh:84,hp:2800,atk:15,spd:12,r:28,range:0,cd:1.2},
  katsuie:{ch:'柴',name:'柴田勝家',sh:84,hp:2800,atk:15,spd:13,r:28,range:0,cd:1.15},
- magoichi:{ch:'孫',name:'雑賀孫市',sh:84,hp:2600,atk:14,spd:12,r:28,range:230,cd:1.6}};   /* 孫市は遠くで止まって撃つ(range)。時々「狙撃」(sogeki) */
+ magoichi:{ch:'孫',name:'雑賀孫市',sh:84,hp:2600,atk:14,spd:12,r:28,range:230,cd:1.6},
+ hisahide:{ch:'梟',name:'松永久秀',sh:84,hp:2800,atk:15,spd:12,r:28,range:0,cd:1.2},
+ shingen:{ch:'信',name:'武田信玄',sh:88,hp:3200,atk:16,spd:11,r:30,range:0,cd:1.2}};   /* 信玄は風林火山(furin)で陣を順に替える */   /* 久秀は時々、爆ぜ兵を左右に呼ぶ(hazeyobi) */   /* 孫市は遠くで止まって撃つ(range)。時々「狙撃」(sogeki) */
 (function(){var x={
  yoshimoto:{img:'yoshimoto',hm:2.2,sk:'call',every:8,cry:'者ども、かかれ！',years:'1519〜1560',
   bio:'駿河・遠江・三河を治めた大大名。「海道一の弓取り」と呼ばれた。',
@@ -2141,12 +2230,22 @@ var BOSS={yoshimoto:ET.boss,
  magoichi:{img:'magoichi',hm:2.4,sk:'sogeki',every:9,cry:'狙うは大将首よ！',years:'生没年不詳',
   bio:'紀伊の鉄砲衆「雑賀衆」の頭目。鈴木孫一とも書かれる。',
   trivia:'豆知識: 雑賀衆は鉄砲を早くから使いこなした鉄砲の名手の集まりで、石山本願寺に味方して織田信長と長く戦った。「雑賀孫市」の名は、何代かの頭目が名のったとも言われる。',
-  how:'戦い方: 孫市は遠くで止まって撃ち、時々いちばん Lv の高い家来に照準を付けて重い一発を撃つ。照準が出たら、技や道具で先に倒すか、薬草で備える。雨の日は火縄が湿り、狙いが遅くなる。'}};
+  how:'戦い方: 孫市は遠くで止まって撃ち、時々いちばん Lv の高い家来に照準を付けて重い一発を撃つ。照準が出たら、技や道具で先に倒すか、薬草で備える。雨の日は火縄が湿り、狙いが遅くなる。'},
+ /* 第50戦(仮組み 2026-12-10。豆知識は公開の前に資料で確かめる) */
+ hisahide:{img:'hisahide',hm:2.4,sk:'hazeyobi',every:10,cry:'爆ぜよ！',years:'1508ごろ〜1577',
+  bio:'三好家に仕えて大和を治めた武将。のちに織田信長に従い、二度背いた。',
+  trivia:'豆知識: 名物の茶釜「平蜘蛛」を大切にし、信長に求められても渡さなかったと伝わる。1577年、信貴山城で最期を迎えた。平蜘蛛と共に爆ぜたという話は、後の世の物語とされる。',
+  how:'戦い方: 久秀は時々、爆ぜ兵を左右に呼ぶ。爆ぜ兵は届く前に倒せば、敵の中で爆ぜる。火を付けても爆ぜる。'},
+ /* 第55戦(仮組み 2026-12-10。豆知識は公開の前に資料で確かめる) */
+ shingen:{img:'shingen',hm:2.5,sk:'furin',every:8,cry:'風林火山！',years:'1521〜1573',
+  bio:'甲斐を治めた武将。騎馬の強さで知られ、上杉謙信と川中島で何度も戦った。',
+  trivia:'豆知識: 旗に「疾如風 徐如林 侵掠如火 不動如山」(孫子の言葉)を掲げたと伝わる。三方ヶ原の戦いで徳川家康を破った。',
+  how:'戦い方: 信玄は8秒ごとに陣を替える。風は敵の足、林は敵の守り、火は敵の攻撃が上がり、山の間は信玄が止まって固くなる。山の間は信玄より周りの兵を減らす。'}};
  for(var k in x)for(var f in x[k])BOSS[k][f]=x[k][f];
  /* 武将の絵は、ふつうの敵よりずっと大きく見せる(big=絵の倍率)。足元の位置と当たり判定は変えない */
  for(var k2 in BOSS)BOSS[k2].big=2;})();
 /* 武将の絵が届くまでの代わりの絵(その軍の侍大将)。絵が届いたら、ここから外し、お助けの pic を img/<武将>.png に戻す */
-var BIMG_KARI={magoichi:'e_mid'};   /* 絵が届くまでの武将の代わりの絵(例 {katsuie:'e_mid'})。雑賀孫市は絵がまだ無い(2026-12-09) */
+var BIMG_KARI={magoichi:'e_mid',hisahide:'e_mid',shingen:'e_mid'};   /* 絵が届くまでの武将の代わりの絵(例 {katsuie:'e_mid'})。雑賀孫市は絵がまだ無い(2026-12-09) */
 function bimg(id){return BIMG_KARI[id]||id;}
 function bface(id){return bimg(id)===id?'img/face_'+id+'.png':'img/'+bimg(id)+'_walk.png';}   /* 顔の絵(代わりのときは歩きの絵) */
 function bstand(id){return bimg(id)===id?'img/'+id+'.png':'img/'+bimg(id)+'_walk.png';}   /* 立ち絵 */
@@ -2176,7 +2275,9 @@ var SHOU=[
  {from:26,to:30,mi:'毛利軍',army:'mori_',kamon:'mori',bg:'umibe',busho:'motonari'},
  {from:31,to:35,mi:'長宗我部軍',army:'chosokabe_',kamon:'chosokabe',bg:'tahata',busho:'motochika'},   /* 背景は田(泥の帯が描いてあるので、この背景の戦はみなぬかるみ: nukaOn) */
  {from:36,to:40,mi:'柴田軍',army:'shibata_',kamon:'shibata',bg:'bg2',busho:'katsuie'},
- {from:41,to:45,mi:'雑賀衆',army:'saika_',kamon:'saika',bg:'umibe',busho:'magoichi'}];   /* 雑賀の兵の絵は、ゲームの中の色替え(IROKAE。本採用 2026-12-09)。背景は紀ノ川の河原を新しく描く(ユーザーの決め 2026-12-09。昼と雨の2枚)。届くまで毛利の海辺を使い回す */
+ {from:41,to:45,mi:'雑賀衆',army:'saika_',kamon:'saika',bg:'umibe',busho:'magoichi'},
+ {from:46,to:50,mi:'松永軍',army:'matsunaga_',kamon:'matsunaga',bg:'bg2',busho:'hisahide'},
+ {from:51,to:55,mi:'武田軍',army:'takeda_',kamon:'takeda',bg:'bg2',busho:'shingen'}];   /* 武田の兵は色替え(赤備えの赤)。背景は新しく描く(届くまで bg2)。まだ DEV の ?upto=55 でだけ遊べる */   /* 松永の兵は色替え(IROKAE。色はユーザーが決めるまで仮)。背景は決まるまで bg2 を使い回す。まだ DEV の ?upto=50 でだけ遊べる */   /* 雑賀の兵の絵は、ゲームの中の色替え(IROKAE。本採用 2026-12-09)。背景は紀ノ川の河原を新しく描く(ユーザーの決め 2026-12-09。昼と雨の2枚)。届くまで毛利の海辺を使い回す */
 var SEN=[
  ['初陣','昼晴れ',34,'keiso1',{reward:'ashigaru'}],
  ['騎馬の影','昼晴れ',34,'keiso3 kiba1',{reward:'yumi'}],
@@ -2227,7 +2328,19 @@ var SEN=[
  ['根来の寺','昼霧',76,'keiso4 juso2 enkyori1 shinobi2 nerai.6',{ev:[[3,'flank',10,'shinobi'],[5,'wall',4,'nerai']],hh:1.6,ha:1.25}],
  ['雑賀の浜','夜晴れ',78,'keiso3 juso2 kiba1 enkyori1 shinobi1 suigun.6 nerai.8',{ev:[[2,'flank',10,'shinobi'],[4,'wall',6,'suigun'],[5,'wall',4,'nerai']],side:'hyakusho',sideText:'浜の漁師が左右から石を投げて加勢する',hh:1.55,ha:1.25}],
  ['鉄砲の里','昼雨',82,'keiso4 juso3 kiba1 enkyori1 nerai1 takeba.5 siege.5',{ev:[[3,'wall',4,'nerai'],[4,'flank',12,'kiba'],[6,'wall',12,'juso']],mid:'雑賀の鉄砲頭',pace:{int:.62,gap:13},hh:1.5,ha:1.25}],
- ['雑賀城 雑賀孫市','昼晴れ',84,'keiso4 juso3 kiba1 enkyori1 shinobi1 nerai1 hata.5 siege.5',{ev:[[3,'wall',4,'nerai'],[4,'flank',12,'shinobi'],[5,'rush',10,'kiba'],[6,'wall',12,'juso']],mid:'雑賀の旗本',pace:{int:.7,gap:12},boss:'magoichi',hh:1.55,ha:1.35}]];
+ ['雑賀城 雑賀孫市','昼晴れ',84,'keiso4 juso3 kiba1 enkyori1 shinobi1 nerai1 hata.5 siege.5',{ev:[[3,'wall',4,'nerai'],[4,'flank',12,'shinobi'],[5,'rush',10,'kiba'],[6,'wall',12,'juso']],mid:'雑賀の旗本',pace:{int:.7,gap:12},boss:'magoichi',hh:1.35,ha:1.3}],
+ /* 第46〜50戦 松永軍(2026-12-10 仮組み。並びと名は 2026-12-09 のユーザーの決定)。爆ぜ兵は第46戦の第3波に初めて出る(雨の日で、火縄が湿って爆ぜるのが遅い)。第49戦に中ボス「松永の家老」。第50戦は松永久秀(爆ぜ兵を呼ぶ)。まだ DEV の ?upto=50 でだけ遊べる */
+ ['大和の古寺','昼雨',76,'keiso4 juso2 kiba1 enkyori2 haze.4',{ev:[[3,'wall',3,'haze'],[5,'rush',10,'kiba']],hh:1.9,ha:1.35}],
+ ['多聞山の夜','夜晴れ',78,'keiso4 juso2 enkyori1 shinobi2 haze.6 nerai.4',{ev:[[2,'flank',10,'shinobi'],[4,'wall',4,'haze']],hh:1.8,ha:1.35}],
+ ['燃える大仏殿','昼晴れ',80,'keiso3 juso2 kiba1 enkyori1 shinobi1 haze1 siege.4',{ev:[[3,'rush',6,'haze'],[5,'wall',5,'haze'],[6,'wall',10,'juso']],hh:1.85,ha:1.35}],
+ ['霧の信貴山道','昼霧',82,'keiso4 juso3 kiba1 enkyori1 haze1 takeba.5 siege.5',{ev:[[3,'wall',4,'haze'],[4,'flank',12,'kiba'],[6,'wall',12,'juso']],mid:'松永の家老',pace:{int:.62,gap:13},hh:1.75,ha:1.35}],
+ ['信貴山城 松永久秀','夜晴れ',84,'keiso4 juso3 kiba1 enkyori1 shinobi1 haze1 nerai.5 siege.5',{ev:[[3,'wall',4,'haze'],[4,'flank',12,'shinobi'],[5,'rush',10,'kiba'],[6,'wall',12,'juso']],mid:'松永の旗本',pace:{int:.7,gap:12},boss:'hisahide',hh:1.8,ha:1.4}],
+ /* 第51〜55戦 武田軍(2026-12-10 仮組み)。赤備え(列で駆け込む騎馬)は第51戦の第3波に初めて出る。第54戦に名のある中ボス「山県昌景」(赤備えを列で呼ぶ)。第55戦は武田信玄(風林火山)。まだ DEV の ?upto=55 でだけ遊べる */
+ ['甲斐の峠','昼晴れ',86,'keiso4 juso2 kiba2 enkyori1 akazona.4',{ev:[[3,'retsu',4,'akazona'],[5,'rush',8,'kiba']],hh:1.7,ha:1.25}],
+ ['赤備えの原','昼晴れ',88,'keiso3 juso2 kiba2 enkyori1 akazona1 hata.4',{ev:[[2,'retsu',4,'akazona'],[4,'retsu',5,'akazona'],[6,'wall',10,'juso']],hh:1.6,ha:1.2}],
+ ['雨の釜無川','昼雨',90,'keiso4 juso2 kiba2 enkyori1 nerai.5 akazona.6',{ev:[[3,'retsu',4,'akazona'],[4,'flank',10,'kiba'],[6,'wall',10,'juso']],hh:1.8,ha:1.3}],
+ ['躑躅ヶ崎の夜','夜晴れ',92,'keiso4 juso3 kiba1 shinobi1 enkyori1 akazona.8 siege.4',{ev:[[3,'retsu',5,'akazona'],[5,'flank',12,'shinobi'],[6,'wall',12,'juso']],mid:'山県昌景',midSk:'akayobi',pace:{int:.62,gap:13},hh:1.6,ha:1.25}],
+ ['三方ヶ原 武田信玄','昼雪',94,'keiso4 juso3 kiba2 enkyori1 akazona1 hata.4 siege.4',{ev:[[3,'retsu',5,'akazona'],[4,'flank',12,'kiba'],[5,'retsu',5,'akazona'],[6,'wall',12,'juso']],mid:'武田の旗本',pace:{int:.7,gap:12},boss:'shingen',hh:1.55,ha:1.3}]];
 var STAGES=SEN.map(function(r,i){var o={n:i+1,name:r[0],tm:r[1].charAt(0),wx:r[1].slice(1),count:r[2],mix:{}};
   r[3].split(' ').forEach(function(w){var m=/^([a-z]+)([\d.]+)$/.exec(w);o.mix[m[1]]=parseFloat(m[2]);});
   var x=r[4]||{};for(var k in x)o[k]=x[k];return o;});
@@ -2280,13 +2393,28 @@ var HINT={
  37:'砦の櫓が援護してくれる。夜は弓兵の射程が落ちる',
  38:'霧で遠くへの攻撃が外れやすい。旗持ちは鷹匠や忍者で落とす',
  39:'雪で騎馬が滑る。破城槌と竹束兵は、前の家来で崩す',
- 40:'勝家は体力が減るほど暴れる。奥義と技は、最後の暴れ出しまで取っておく'};
+ 40:'勝家は体力が減るほど暴れる。奥義と技は、最後の暴れ出しまで取っておく',
+ 41:'狙い鉄砲兵は遠くで止まって撃つ。照準が出たら、射程の長い家来で先に倒す',
+ 42:'霧で遠くへの攻撃が外れやすい。足の速い忍びは、罠か足軽の技で止める',
+ 43:'夜は弓兵の射程が落ちる。浜の漁師の加勢があるうちに、水軍兵を減らす',
+ 44:'雨で火縄が湿り、狙いが遅い。照準が出ている間に、狙う兵を落とす',
+ 45:'孫市の狙撃は、いちばん Lv の高い家来を狙う。照準が出たら、技か薬草で備える',
+ 46:'爆ぜ兵は、届く前に倒せば敵の中で爆ぜる。雨の日は爆ぜるのが遅い',
+ 47:'夜は弓兵の射程が落ちる。爆ぜ兵は、鉄砲や鷹匠で遠くのうちに落とす',
+ 48:'爆ぜ兵が群れで来る。焙烙や大筒の火を付ければ、その場で爆ぜる',
+ 49:'霧で遠くへの攻撃が外れやすい。爆ぜ兵が並んだら、まとめて爆ぜさせる',
+ 50:'久秀は時々、爆ぜ兵を左右に呼ぶ。家来の前に爆ぜ兵が来る前に、技で落とす',
+ 51:'赤備えは列で駆け込み、最初の一撃が重い。足軽を前に置き、罠で先頭を止める',
+ 52:'赤備えの列が何度も来る。足軽や騎馬で、柵に届く前に減らす',
+ 53:'雨で鉄砲が湿る。狙い鉄砲兵の照準が出たら、弓で先に倒す',
+ 54:'山県昌景は赤備えを列で呼ぶ。昌景を早めに倒すと、列が止まる',
+ 55:'信玄の山の間は、信玄が固い。山の間は周りの兵を減らし、火の間は守りを固める'};
 /* 敵ごとの手ごわさ。歩兵はどのステージにも多いので軽く見て、そのステージならではの敵に合うコマを先に出す */
 /* 敵の読み替え(2026-12-07): 強い家来の決めが無い敵を、仲間の敵とみなす。水軍兵は遠くに立ち止まって投げる敵なので、遠距離兵の仲間(騎馬兵・鷹匠が強い) */
-var TEKI_YOMI={suigun:'enkyori',ichiryo:'keiso',hata:'enkyori'};   /* 一領具足は歩兵の仲間(弓兵が強い)、旗持ちは後ろを歩く敵なので遠距離兵の仲間 */
+var TEKI_YOMI={suigun:'enkyori',ichiryo:'keiso',hata:'enkyori',nerai:'enkyori',haze:'shinobi',akazona:'kiba'};   /* 赤備えは騎馬の仲間(足軽が強い) */   /* 狙い鉄砲は遠くに止まる遠距離兵の仲間、爆ぜ兵は前へ駆けてくる忍びの仲間(先に落とす) */   /* 一領具足は歩兵の仲間(弓兵が強い)、旗持ちは後ろを歩く敵なので遠距離兵の仲間 */
 function tekiYomi(t){return TEKI_YOMI[t]||t;}
-var THREAT={keiso:.4,juso:1.6,kiba:1.3,enkyori:1.2,shinobi:1.3,siege:6,takeba:1.5,suigun:1.4,ichiryo:.9,hata:1.4};
-var KILL_HINT={ichiryo:'一領具足が起き上がって押し込まれた。火か毒を回してから倒すと起きない',hata:'旗持ちの周りで敵が勢いづいた。旗持ちを弓や鉄砲で先に倒す',enkyori:'弓の兵に遠くから削られた。射程の長い家来で先に倒す',shinobi:'忍びに一気に詰められた。足の速い敵は、罠か足軽の技で止める',
+var THREAT={keiso:.4,juso:1.6,kiba:1.3,enkyori:1.2,shinobi:1.3,siege:6,takeba:1.5,suigun:1.4,ichiryo:.9,hata:1.4,nerai:1.6,haze:1.5,akazona:1.5};
+var KILL_HINT={akazona:'赤備えの突撃で、柵や家来が一気に削られた。足軽を前に置くか、罠で列の先頭を止める',nerai:'狙い鉄砲兵に、育った家来を撃ち抜かれた。照準が出たら、射程の長い家来で先に倒す',haze:'爆ぜ兵に、並んだ家来がまとめて吹き飛ばされた。届く前に弓や鉄砲で倒すと、敵の中で爆ぜる',ichiryo:'一領具足が起き上がって押し込まれた。火か毒を回してから倒すと起きない',hata:'旗持ちの周りで敵が勢いづいた。旗持ちを弓や鉄砲で先に倒す',enkyori:'弓の兵に遠くから削られた。射程の長い家来で先に倒す',shinobi:'忍びに一気に詰められた。足の速い敵は、罠か足軽の技で止める',
  kiba:'騎馬に一気に詰められた。足軽は騎馬に強く、技で押し返せる',suigun:'水軍兵の焙烙玉で、並んだ家来がまとめて削られた。射程の長い家来で先に倒す',takeba:'竹束兵に矢と弾を防がれた。侍や足軽など、前の家来で崩す',juso:'重装兵を削りきれなかった。攻撃の高い家来を殿の隣に置く'};
 /* 出てくる敵の割合(mix と同じ尺)。st.mix のほか、戦の途中の出来事(ev)でだけ出る敵(第26戦の水軍兵など)も入れる。
    ev の敵は、その波の歩兵と入れ換えて出る(buildQueue)ので、その数だけ歩兵から移す。敵将(mid)は別に出すので入れない */
@@ -2355,7 +2483,7 @@ var GUIDE_MOJI={'武具蔵':'daiji_bugugura','よろず屋':'w_yorozuya','召し
 var BUSHO_MOJI={'今川義元':'b_imagawa','斎藤道三':'b_saito','浅井長政':'b_azai','北条氏康':'b_hojo','毛利元就':'b_mori','長宗我部元親':'b_chosokabe','柴田勝家':'b_shibata'};   /* 武将の名前の筆文字の絵 */
 /* 筆文字の絵を canvas に描く。left で左寄せ、maxW を超えるときは縮める。絵がまだ読めていなければ false(呼んだ側が字で描く) */
 function mojiDraw(k,x,y,h,left,maxW){var im=IMG['moji_'+k];if(!(im&&im.complete&&im.naturalWidth))return false;var w=h*im.naturalWidth/im.naturalHeight;if(maxW&&w>maxW){h*=maxW/w;w=maxW;}ctx.drawImage(im,left?x:x-w/2,y-h/2,w,h);return true;}
-['yoshimoto','dosan','nagamasa','ujiyasu','motonari','motochika','katsuie','magoichi'].forEach(function(k){var im=new Image();im.src=bface(k);IMG['face_'+k]=im;});
+['yoshimoto','dosan','nagamasa','ujiyasu','motonari','motochika','katsuie','magoichi','hisahide','shingen'].forEach(function(k){var im=new Image();im.src=bface(k);IMG['face_'+k]=im;});
 /* ポーズ絵。ax=足元の中心が絵の左から何割の位置か、h=立ち絵を1としたときの高さ。tools/slice.py が出す値を貼る。
    名前は「コマ_ポーズ」。戦闘中の後ろ姿は「コマ_b_ポーズ」。無いポーズは立ち絵で代用する */
 var POSE={
@@ -2874,7 +3002,9 @@ function loadArmy(a){if(!a||ARMY_LOADED[a])return;ARMY_LOADED[a]=true;if(IROKAE[
 /* 軍の色替えをゲームの中で作る(2026-12-09 ユーザーの決定「試してよい」。まだ試し: ?iro=1 の時だけ戦に使う。?iro=mihon で見本の一覧)。
    元の軍の絵の、決めた色の幅(色相 h0〜h1、鮮やかさ smin 以上)の点だけを、別の色相に置き換えた絵を、読み込んだ時に一度だけ作る。
    canvas の filter は Safari で効かない事があるので使わず、点を1つずつ書き換える(getImageData)。読めなければ元の絵のまま */
-var IROKAE={saika_:{src:'saito_',h0:85,h1:185,smin:.18,hue:278,lk:-.04,mid:{h0:255,h1:340,smin:.12,lmax:.7,hue:6,sm:2.1,lm:1.3,lk:.07}}};   /* mid: 中ボスだけ、陣羽織の紫を朱に(ユーザーの決め 2026-12-09) */   /* 雑賀衆: 斎藤の緑の鎧を紫に。肌・髪・金具は緑の幅に入らないので変わらない */
+var IROKAE={saika_:{src:'saito_',h0:85,h1:185,smin:.18,hue:278,lk:-.04,mid:{h0:255,h1:340,smin:.12,lmax:.7,hue:6,sm:2.1,lm:1.3,lk:.07}},
+  takeda_:{src:'saito_',h0:85,h1:185,smin:.18,hue:358,sm:1.25,lk:-.02,mid:{h0:255,h1:340,smin:.12,lmax:.7,hue:44,sm:2.1,lm:1.3,lk:.07}},   /* 武田軍(2026-12-10): 斎藤の緑の鎧を赤備えの赤に、中ボスの陣羽織を金茶に */
+  matsunaga_:{src:'saito_',h0:85,h1:185,smin:.18,hue:40,sm:.14,lm:1.08,lk:.05,mid:{h0:255,h1:340,smin:.12,lmax:.7,hue:44,sm:2,lm:1.35,lk:.08}}};   /* 松永軍(仮 2026-12-10。ユーザーが色を決めるまで): 斎藤の緑の鎧を鈍色(灰)に、中ボスの陣羽織を山吹に */   /* mid: 中ボスだけ、陣羽織の紫を朱に(ユーザーの決め 2026-12-09) */   /* 雑賀衆: 斎藤の緑の鎧を紫に。肌・髪・金具は緑の幅に入らないので変わらない */
 var IRO_MACHI={};
 function iroSashi(k){var p=IRO_MACHI[k],c=IMG[k];if(!p||!c||!c.getContext)return;delete IRO_MACHI[k];var u=eSrc(k);[].forEach.call(document.querySelectorAll('img'),function(im){if(im.getAttribute('src')===p)im.src=u;});}
 function eSrc(k){var c=IMG[k];if(c&&c.getContext)return c._u||(c._u=c.toDataURL());   /* 敵の絵の道(k は e_<軍><兵>_<ポーズ>)。色替えの軍はファイルが無いので、作った絵を使う */
@@ -2924,8 +3054,23 @@ function iroMihon(){var a='saika_',o=IROKAE[a];loadArmy(a);var ov=$('ovIroMihon'
     var oku=function(){var c=IMG['e_'+a+t+'_'+q];if(c&&c.getContext){var u=new Image();u.src=c.toDataURL();c2.appendChild(u);}else setTimeout(oku,150);};oku();});});
   p.appendChild(tb);var sh=el('div','shita-hari');sh.appendChild(btn('sm','閉じる',function(){ov.classList.remove('on');}));ov.appendChild(sh);ov.classList.add('on');}
 /* 絵がまだ無い兵の代わりの絵(届いたら POSE に e_<兵>_walk が入り、自分の絵になる) */
-var NERAI={aim:1.3,ame:1.6,bossAim:1.6,bossMul:3.2};   /* 狙い鉄砲: 狙いを付ける秒(雨の日は ame 倍。火縄が湿る)。孫市の狙撃は bossAim 秒で、攻撃の bossMul 倍 */
-var E_KARI={takeba:'juso',suigun:'enkyori',ichiryo:'keiso',hata:'keiso',nerai:'enkyori'},E_IE={ichiryo:'chosokabe_',hata:'shibata_'};   /* E_IE: その兵の絵がある軍。軍の章がまだ仮でも、ほかの軍の戦でも、その絵で出す */   /* 一領具足・旗持ちは、絵が届くまで歩兵の絵(旗持ちは図形の旗を描き足す) */   /* 水軍兵は、毛利の色の絵が届くまで弓の兵の絵 */
+var NERAI={aim:1.3,ame:1.6,bossAim:1.6,bossMul:3.2};
+/* 爆ぜ兵: r=爆ぜる広さ、bai=家来への痛手(その兵の攻撃の倍)、saku=柵への痛手の倍、teki=先に倒した時に周りの敵へ与える痛手(敵の体力の倍率 G.hpMul を掛ける)、tame=届いてから爆ぜるまでの秒(この間に倒せば、家来は巻き込まれない) */
+/* 赤備えの突撃: spd=当たるまでの足の倍、bai=最初の一撃の倍(家来)、saku=柵への最初の一撃の倍。列(ev の 'retsu')は同じ筋を続けて駆ける */
+var TOTSU={spd:1.3,bai:2,saku:2},AKAYOBI={every:14,n:2};   /* AKAYOBI: 山県昌景が赤備えを呼ぶ秒と人数 */
+/* 武田信玄の風林火山: 技のたびに次の陣へ。風=敵の足、林=敵の受ける痛手、火=敵の攻撃、山=信玄の受ける痛手(と信玄は止まる) */
+var FURIN={jun:['fu','rin','ka','zan'],na:{fu:'風',rin:'林',ka:'火',zan:'山'},iu:{fu:'疾きこと風の如く',rin:'徐かなること林の如く',ka:'侵掠すること火の如く',zan:'動かざること山の如し'},fu:1.25,rin:.8,ka:1.25,zan:.5};
+function furinK(){return G&&G.furinK&&G.bossAlive!==false?G.furinK:null;}
+var HAZE={r:56,bai:3.4,saku:4,teki:30,tame:.5,ame:1.6};   /* ame: 雨の日は火縄が湿り、爆ぜるまでが ame 倍 */
+/* 爆ぜる。jibun=届いて自分で爆ぜた(周りの家来と柵に痛手。倒した事にはならない)。でなければ倒された時の爆ぜ(周りの敵に痛手) */
+function hazeBaku(e,jibun,src){if(e.hazed)return;e.hazed=1;e.hazeT=0;boom(e.x,e.y-e.r*.5,HAZE.r*.6);ring(e.x,e.y,HAZE.r,'#ff7a3a');G.shake=Math.max(G.shake||0,.1);
+  if(jibun){var dmg=e.b.atk*G.atkMul*(G.hardA||1)*e.wm.atk*HAZE.bai;
+    for(var j=0;j<NSLOT;j++){var u=G.units[j];if(!alive(u)||u.downT>0)continue;var dx=u.x-e.x,dy=(u.y-e.y)*1.6;if(dx*dx+dy*dy>HAZE.r*HAZE.r)continue;
+      if(u.type==='tono'){G.dmgBy=G.dmgBy||{};G.dmgBy.haze=(G.dmgBy.haze||0)+dmg;}hurtUnit(u,dmg);}
+    if(G.fence.hp>0&&e.y+e.r>=FENCE_Y-HAZE.r*.5){G.fence.hp=Math.max(0,G.fence.hp-dmg*HAZE.saku*(G.sakuHalf>G.t?.5:1));ring(e.x,FENCE_Y,18,'#c9a36a');}
+    e.hp=0;return;}
+  var l=inRange(e.x,e.y,HAZE.r);for(var k=0;k<l.length;k++){var q=l[k].e;if(q===e||q.hp<=0)continue;hit(q,HAZE.teki*G.hpMul*(G.hardH||1)*(q.type==='boss'?.5:1),src&&alive(src)?src:null,false,true);}}   /* 爆ぜ兵が並んでいれば、次々に爆ぜる */   /* 狙い鉄砲: 狙いを付ける秒(雨の日は ame 倍。火縄が湿る)。孫市の狙撃は bossAim 秒で、攻撃の bossMul 倍 */
+var E_KARI={takeba:'juso',suigun:'enkyori',ichiryo:'keiso',hata:'keiso',nerai:'enkyori',haze:'keiso',akazona:'kiba'},E_IE={ichiryo:'chosokabe_',hata:'shibata_'};   /* E_IE: その兵の絵がある軍。軍の章がまだ仮でも、ほかの軍の戦でも、その絵で出す */   /* 一領具足・旗持ちは、絵が届くまで歩兵の絵(旗持ちは図形の旗を描き足す) */   /* 水軍兵は、毛利の色の絵が届くまで弓の兵の絵 */
 function eKari(type){if(!E_KARI[type])return type;var a=G&&G.st?armyOf(G.st.n):'';return (POSE['e_'+a+type+'_walk']||(E_IE[type]&&POSE['e_'+E_IE[type]+type+'_walk']))?type:E_KARI[type];}
 function eIe(t){return E_IE[t]&&IMG['e_'+E_IE[t]+t+'_walk']?'e_'+E_IE[t]+t:'';}
 function ieYomu(){Object.keys(E_IE).forEach(function(t){Object.keys(POSE).forEach(function(k){if(k.indexOf('e_'+E_IE[t]+t+'_')===0&&!IMG[k]){var im=new Image();im.src='img/'+k+'.png';IMG[k]=im;}});});}   /* 軍の戦では、その軍の色の絵(e_hojo_takeba_*)が届くまで仮の絵 */
@@ -2945,6 +3090,8 @@ function drawGusoku(now){var n=7,left=G.gusokuT-G.t,a=Math.min(1,left/.5);ctx.sa
   ctx.restore();}
 /* 旗持ちの旗の届く所(地面の薄い輪)。周りの敵が強くなるのを見せる */
 function neraiDraw(){if(!G)return;for(var i=0;i<G.enemies.length;i++){var e=G.enemies[i],tg=null,t=0;
+    if(e.hp>0&&e.hazeT>0){var hk=Math.max(0,1-e.hazeT/HAZE.tame);ctx.save();ctx.globalAlpha=.1+.18*hk;ctx.fillStyle='#ff5a2a';ctx.beginPath();ctx.ellipse(e.x,e.y,HAZE.r,HAZE.r/1.6,0,0,6.283);ctx.fill();
+      ctx.globalAlpha=.7;ctx.strokeStyle='#ffb070';ctx.lineWidth=2;ctx.stroke();ctx.restore();continue;}   /* 爆ぜ兵が爆ぜる前: 巻き込む広さを赤く見せる */
     if(e.hp>0&&e.aimT>0&&alive(e.aimTg)){tg=e.aimTg;t=e.aimT;}else if(e.hp>0&&e.sogeAim>0&&alive(e.sogeTg)){tg=e.sogeTg;t=e.sogeAim;}
     if(!tg)continue;var cx=tg.x,cy=tg.y-tg.b.h*.5,r=12+t*10;ctx.save();ctx.globalAlpha=.85;ctx.strokeStyle='#ff4a3a';ctx.lineWidth=2;
     ctx.beginPath();ctx.arc(cx,cy,r,0,6.283);ctx.stroke();ctx.beginPath();ctx.moveTo(cx-r-5,cy);ctx.lineTo(cx-r+5,cy);ctx.moveTo(cx+r-5,cy);ctx.lineTo(cx+r+5,cy);ctx.moveTo(cx,cy-r-5);ctx.lineTo(cx,cy-r+5);ctx.moveTo(cx,cy+r-5);ctx.lineTo(cx,cy+r+5);ctx.stroke();
@@ -2952,6 +3099,13 @@ function neraiDraw(){if(!G)return;for(var i=0;i<G.enemies.length;i++){var e=G.en
 function hataWa(x,foot,a){ctx.save();ctx.globalAlpha=.16*a;ctx.fillStyle='#ff5a3a';ctx.beginPath();ctx.ellipse(x,foot,HATA.r,HATA.r*.42,0,0,6.283);ctx.fill();ctx.globalAlpha=.4*a;ctx.strokeStyle='#ff8a5a';ctx.lineWidth=1.5;ctx.stroke();ctx.restore();}
 /* 絵が届くまでの一領具足・旗持ちの印(頭の上の小さな札)。旗持ちは竿と旗も描く */
 function kariShirushi(e,top,a){ctx.save();ctx.globalAlpha=a;
+  if(e.type==='akazona'){var sx=e.x+(e.flip?-6:6),sy=top+4,yu=Math.sin(Date.now()/120+e.x)*1.5;   /* 絵が届くまで: 騎馬の絵の背に赤い指物 */
+    ctx.strokeStyle='#3a2a1a';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(sx,sy+18);ctx.lineTo(sx,sy-14);ctx.stroke();
+    ctx.fillStyle=e.totsuD?'#a8281a':'#e0301c';ctx.beginPath();ctx.moveTo(sx,sy-14);ctx.lineTo(sx+11,sy-12+yu);ctx.lineTo(sx+11,sy+1+yu);ctx.lineTo(sx,sy-1);ctx.closePath();ctx.fill();ctx.restore();return;}
+  if(e.type==='haze'){var bx=e.x+9,by=top+22,hi=e.hazeT>0?(Math.sin(Date.now()/45)>0):(Math.sin(Date.now()/160)>0);   /* 絵が届くまで: 歩兵の絵に、抱えた黒い玉と火縄の火(届いて爆ぜる前は速く瞬く) */
+    ctx.fillStyle='#1c1a18';ctx.strokeStyle='#5a4a3a';ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(bx,by,7.5,0,6.283);ctx.fill();ctx.stroke();
+    ctx.strokeStyle='#c9a36a';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(bx+3,by-6);ctx.quadraticCurveTo(bx+8,by-12,bx+5,by-15);ctx.stroke();
+    ctx.fillStyle=hi?'#fff2a0':'#ff7a2a';ctx.beginPath();ctx.arc(bx+5,by-15,hi?3:2.2,0,6.283);ctx.fill();ctx.restore();return;}
   if(e.type==='nerai'){ctx.strokeStyle='#2a1a10';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(e.x-10,top+30);ctx.lineTo(e.x+12,top+6);ctx.stroke();ctx.strokeStyle='#b8862a';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(e.x+4,top+15);ctx.lineTo(e.x+12,top+6);ctx.stroke();}   /* 絵が届くまで: 弓の兵の絵に、斜めに構えた鉄砲 */
   else if(e.type==='hata'){ctx.strokeStyle='#3a2a1a';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(e.x+8,top+18);ctx.lineTo(e.x+8,top-26);ctx.stroke();ctx.fillStyle='#d8402a';ctx.fillRect(e.x+9,top-26,15,24);ctx.strokeStyle='#fff3d0';ctx.lineWidth=1;ctx.strokeRect(e.x+9,top-26,15,24);}
   else{ctx.fillStyle='#6a4a22';ctx.beginPath();ctx.arc(e.x,top-6,7,0,6.283);ctx.fill();ctx.fillStyle='#ffe6b0';ctx.font='900 9px '+GO;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(e.okita?'起':'具',e.x,top-6);}
@@ -2992,8 +3146,17 @@ function drawSaku(){
     ctx.strokeStyle=G.fence.hp>0?'#b58a4a':'rgba(120,90,50,.35)';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(0,FENCE_Y);ctx.lineTo(W,FENCE_Y);ctx.stroke();
     if(G.fence.hp>0){ctx.lineWidth=2;for(var fx=8;fx<W;fx+=16){ctx.beginPath();ctx.moveTo(fx,FENCE_Y-8);ctx.lineTo(fx,FENCE_Y+6);ctx.stroke();}}
   }
-  if(hp>0)bar(W-86,FENCE_Y+10,80,4,G.fence.hp/G.fence.max,'#d9b36a');
+  sakuBar(hp);
 }
+/* 柵の耐久の棒。突貫工事で固めた時は、棒が前の長さから伸びて金に光る。固めた回数は棒の左に「固め×N」で出し、柵が壊れている間も残す(固めた分は消えない) */
+function sakuBar(hp){var bx=W-86,by=FENCE_Y+10,bw=80,nb=G.sakuNobi,k=nb?(G.t-nb.t0)/1.2:1;
+  if(nb&&k>=1)G.sakuNobi=null;
+  var ln=k<1?bw*(nb.r+(1-nb.r)*Math.min(1,k/.45)):bw;
+  if(hp>0||G.sakuKata){ctx.fillStyle='rgba(0,0,0,.6)';ctx.fillRect(bx-1,by-1,bw+2,6);
+    if(hp>0){ctx.fillStyle=k<1?'#ffe9a0':'#d9b36a';ctx.fillRect(bx,by,ln*Math.max(0,Math.min(1,hp/G.fence.max)),4);}
+    if(k<1){ctx.save();ctx.globalAlpha=1-k;ctx.strokeStyle='#ffd56a';ctx.lineWidth=2;ctx.shadowColor='#ffd56a';ctx.shadowBlur=8;ctx.strokeRect(bx-2,by-2,bw+4,8);ctx.restore();}}
+  if(G.sakuKata){ctx.save();ctx.font='800 10px '+GO;ctx.textAlign='right';ctx.textBaseline='middle';ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.75)';
+    var s='固め×'+G.sakuKata;ctx.strokeText(s,bx-4,by+2);ctx.fillStyle=k<1?'#fff3c0':'#ffd56a';ctx.fillText(s,bx-4,by+2);ctx.restore();}}
 function ready(k){var im=IMG[k];return !!(im&&im.complete&&im.naturalWidth);}
 function ekey(e){
   var boss=e.type==='boss',p=boss?bimg(e.b.img):ekind(e.type),base=(boss&&!ready(p+'_walk'))?p:p+'_walk',k=base;
@@ -3108,24 +3271,48 @@ function makeUnit(type,slot){
           multi:0,yoko:b.yoko?1:0,tate:b.tate?1:0,tobi:0,hane:0,pierce:b.pierce||0,rb:0,rng:ch==='oikaze'?1.15:1,crit:(ch==='buun'?.1:0)+(type==='kabuki'&&p.l>=3?.12:0),leech:0,slow:0,charge:1,t:.3,sk:b.scd*.6,buffT:0,downT:0,flash:0,dash:0,atkT:0,hitT:0,eng:false,face:1,wm:wmU(type,G.st.tm,G.st.wx)};
 }
 /* 修羅の戦(ハードモード。ディレクション経由の注文 2026-12-09「形は任せる」)。新しい絵は使わない。
-   第SHURA_OPEN戦に勝つと開き、もう勝った戦だけを、出陣の前の画面で「修羅」に切り替えて遊べる(選んだ方を S.shuraSel に覚える)。
+   勝った戦から開く(ユーザーの決定 2026-12-09。第1戦に勝てば第1戦の修羅が遊べる)。もう勝った戦だけを、ホームの出陣の札か出陣の前の画面で「修羅」に切り替えて遊べる(選んだ方を S.shuraSel に覚える)。
    変わるのは敵の体力 SHURA.hp 倍・攻撃 SHURA.atk 倍だけ。神頼み(続けて負けた時の殿の体力増し)は付かず、負けても神頼みの数えに入れない。
    褒美: 勝つと小判がふつうの勝ち直しの SHURA.kb 倍。その戦で初めて修羅に勝つと、さらに初勝利の小判の半分(S.shuraKachi に戦の番号)。
-   無料の範囲(第10戦まで)の戦の修羅も、第10戦に勝てば遊べる */
-var SHURA_OPEN=10,SHURA={hp:1.5,atk:1.25,kb:1.5};
+   体験版(第10戦まで)でも、勝った戦の修羅は遊べる。初めて選べる時は、切り替えの「修羅」の字が朱にほのかに光る(S.shuraMita が付くまで) */
+var SHURA_OPEN=1,SHURA={hp:1.5,atk:1.25,kb:1.5};
+/* 序盤の修羅の小判は控えめ(ユーザーの決定 2026-12-09「序盤の小判は抑える」)。第 SHURA_JO.n 戦までは、勝ち直しの倍率を SHURA_JO.kb、初めての上乗せを SHURA_JO.hatsu 倍にする。第11戦からは今のまま */
+var SHURA_JO={n:10,kb:1.1,hatsu:.25};
+function shuraKbOf(n){return n<=SHURA_JO.n?SHURA_JO.kb:SHURA.kb;}
 function shuraOpen(){return S.cleared>=SHURA_OPEN;}
 function shuraDekiru(n){return shuraOpen()&&n<=S.cleared;}
 function shuraKachi(n){return (S.shuraKachi||[]).indexOf(n)>=0;}
-function shuraHatsuKb(n){return Math.round((12+n*3)/2);}
+function shuraHatsuKb(n){return Math.round((12+n*3)/2*(n<=SHURA_JO.n?SHURA_JO.hatsu:1));}
 /* 出陣の前の画面の「ふつう / 修羅」の切り替え。修羅が選べない戦では null */
-function shuraKiri(n){if(!shuraDekiru(n))return null;var w=el('div','shurak'),k=el('div','kiri'),setu=el('div','setu');
-  var nuri=function(){fu.classList.toggle('on',!S.shuraSel);sh.classList.toggle('on',!!S.shuraSel);w.classList.toggle('shura',!!S.shuraSel);
-    setu.innerHTML='';if(S.shuraSel){setu.appendChild(el('span',null,'敵の体力'+SHURA.hp+'倍・攻撃'+SHURA.atk+'倍'));setu.appendChild(el('span',null,'勝てば小判'+SHURA.kb+'倍'+(shuraKachi(n)?'':'(初めては +'+shuraHatsuKb(n)+'枚)')));}
-    else setu.appendChild(el('span',null,'修羅: 敵が強く、勝てば小判が増える'));};
-  var fu=btn('','ふつう',function(){S.shuraSel=false;save();nuri();}),sh=btn('sr','修羅',function(){S.shuraSel=true;S.shuraMita=1;save();nuri();});
-  if(!S.shuraMita)sh.classList.add('new');
-  k.appendChild(fu);k.appendChild(sh);w.appendChild(k);w.appendChild(setu);nuri();return w;}
+/* 出陣の前の画面の印(ユーザーの決定 2026-12-09「出陣押した後の画面では切り替えは不要」)。選ぶのはホームの札だけ。
+   修羅で出る時だけ、押せない朱の印「修羅」と、敵の強さと小判の短い説明を出す。ふつうの時は何も出さない */
+function shuraShirushi(n){if(!shuraIku(n))return null;var w=el('div','shurak shura'),setu=el('div','setu');
+  w.appendChild(el('span','shurain','修羅'));
+  var kb=shuraKbOf(n);setu.appendChild(el('span',null,'敵の体力'+SHURA.hp+'倍・攻撃'+SHURA.atk+'倍'));
+  setu.appendChild(el('span',null,(kb>1?'勝てば小判'+kb+'倍':'勝てば小判はふつうの勝ち直しと同じ')+(shuraKachi(n)||!shuraHatsuKb(n)?'':'(初めては +'+shuraHatsuKb(n)+'枚)')));
+  w.appendChild(setu);return w;}
+/* 出陣の札の左上に斜めに掛ける題字「武将来襲！」(2026-12-10 ユーザーの注文)。題字の絵(img/ui/daiji_raishu.png)が読めたら絵に、読めない間は字の札。
+   斜めにする transform は外の箱(.raishu)だけに掛け、中には動きを付けない(Safari の決まり) */
+function raishuEl(){var w=el('span','raishu'),ji=el('span','ji','武将来襲！');w.setAttribute('aria-label','武将来襲！');w.appendChild(ji);
+  var im=new Image();im.alt='';im.onload=function(){if(ji.parentNode)w.removeChild(ji);w.classList.add('e');w.appendChild(im);};im.src='img/ui/daiji_raishu.png';return w;}
+/* 戦の一覧の判子。絵(img/ui/han_*.png)が読めたら絵に替え、読めない間はコードで描いた仮の判子のまま */
+function hankoEl(k,ji,al){var h=el('span','hanko '+k,ji);h.setAttribute('aria-label',al);
+  var im=new Image();im.alt='';im.onload=function(){h.textContent='';h.classList.add('e');h.appendChild(im);};im.src='img/ui/han_'+k+'.png';return h;}
 function shuraIku(n){return !!S.shuraSel&&shuraDekiru(n);}
+/* ホームの出陣の札の「ふつう | 修羅」(ユーザーの注文 2026-12-09)。選んだ方は出陣の前の画面と同じ S.shuraSel。
+   修羅が選べない戦では修羅を灰色にして(隠さない)、押すと理由を札の上に少し出す。灰色の間は S.shuraSel を変えず、shuraIku が ふつう にする */
+function homeShura(n,ik){var k=el('div','hsk'),ok=shuraDekiru(n);
+  var fu=btn('','ふつう',function(){S.shuraSel=false;save();nuri();}),
+      sh=btn('sr','修羅',function(){if(!ok){homeShuraWake(ik,'この戦に勝つと、修羅で遊べます');return;}S.shuraSel=true;S.shuraMita=1;sh.classList.remove('new');save();nuri();});
+  /* 勝った印(字は足さない朱の丸い判子)。ふつうは n<=S.cleared、修羅は shuraKachi(n) */
+  if(n<=S.cleared){fu.appendChild(el('i','kc','勝'));fu.setAttribute('aria-label','ふつう(勝った)');}
+  if(ok&&shuraKachi(n)){sh.appendChild(el('i','kc','勝'));sh.setAttribute('aria-label','修羅(勝った)');}
+  var nuri=function(){var sr=shuraIku(n);fu.classList.toggle('on',!sr);sh.classList.toggle('on',sr);ik.classList.toggle('shura',sr);
+};
+  if(!ok){sh.classList.add('dame');sh.setAttribute('aria-label','修羅(まだ選べない)');}else if(!S.shuraMita)sh.classList.add('new');
+  k.appendChild(fu);k.appendChild(sh);k.nuri=nuri;return k;}
+function homeShuraWake(ik,s){var h=ik.querySelector('.hskw');if(!h){h=el('div','hskw');ik.appendChild(h);}h.textContent=s;h.classList.add('on');
+  clearTimeout(h._t);h._t=setTimeout(function(){h.classList.remove('on');},2400);}
 function startBattle(n,shura){
   gaOkuru('stage_start',{stage:n});
   emakiInit();var st=STAGES[n-1];G=null;layout();Object.keys(SIDE).forEach(loadSide);S.owned.forEach(loadUnit);if(n===1)loadUnit('ashigaru');loadArmy(armyOf(n));ieYomu();loadBg(st);ougiYomu(S.helper);ET.boss=bossOf(st)||BOSS.yoshimoto;if(st.boss)loadBoss(bimg(ET.boss.img));
@@ -3631,7 +3818,8 @@ function buildQueue(st){
       var r=Math.random()*tot,t=keys[0];
       for(j=0;j<keys.length;j++){r-=st.mix[keys[j]];if(r<=0){t=keys[j];break;}}
       if(t==='siege'&&w<(st.n===17?3:2))t='juso';
-      if(t==='kiba'&&w<1&&!tutor)t='keiso';   /* 騎馬の敵は第2波から(第8戦で、殿1人の序盤に騎馬に一気に詰められていた) */   /* 破城槌は第3波から。第17戦だけ第4波から */
+      if(t==='kiba'&&w<1&&!tutor)t='keiso';
+      if(t==='akazona'&&w<2)t=w<1?'keiso':'kiba';   /* 赤備えは第3波から(家来が揃う前の第1・2波に来ると、柵と殿が一気に削られていた) */   /* 騎馬の敵は第2波から(第8戦で、殿1人の序盤に騎馬に一気に詰められていた) */   /* 破城槌は第3波から。第17戦だけ第4波から */
       q.push(t);
     }
     /* 戦ごとの仕掛け(敵の顔ぶれで手応えを変える)。ev:[[波,形,数,種類]]。その波の後ろの数を入れ換えるので、敵の数は変わらない
@@ -3641,13 +3829,14 @@ function buildQueue(st){
       else if(v[1]==='wall')for(k=0;k<n;k++)g.push(t+'~');
       else if(v[1]==='flank')for(k=0;k<n;k++)g.push(t+(k%2?'>':'<')+'~');
       else if(v[1]==='pair')for(k=0;k<n;k++)g.push(k%2?'shinobi~':'enkyori');
+      else if(v[1]==='retsu')for(k=0;k<n;k++)g.push(t+'^~');   /* 列: 同じ筋(G.retsuX)を続けて駆ける */
       var need=g.length;for(k=q.length-1;k>=w0&&need>0;k--)if(q[k]==='keiso'){q.splice(k,1);need--;}   /* 入れ換えるのは、その波の歩兵(いちばん弱い敵)から */
       if(need>0)q.splice(q.length-need,need);for(k=0;k<g.length;k++)q.push(g[k]);});
   }
   return q;
 }
 /* 待ち行列の札: 'kiba' のほかに印付き。'~'=間を詰めて続けて出る(群れ)、'<' '>'=左右の端から出る */
-function qType(q){return q.replace(/[~<>]/g,'');}
+function qType(q){return q.replace(/[~<>^]/g,'');}
 function queueLeft(){var n=0;for(var i=0;i<G.queue.length;i++)if(G.queue[i]!=='gap')n++;return n;}
 function tono(){return G.units[2];}
 function alive(u){return u&&u.downT<=0;}
@@ -3857,7 +4046,8 @@ function gainXp(u,v){
 function hit(e,v,src,good,quiet){
   if(e.hp<=0)return;
   if(e.b.take&&src&&TAKE_TOBI[src.type]){v*=e.b.take;if(!quiet&&!(e.takeT>G.t)){e.takeT=G.t+.8;txt(e.x,e.y-e.r-10,'防','#cfe8a0');}}   /* 竹束: 矢と弾を防ぐ */
-  if(G.rojoT>G.t&&e.type!=='boss')v*=ROJO.mamori;   /* 氏康の籠城: 敵みんなの守りが上がる */
+  if(G.rojoT>G.t&&e.type!=='boss')v*=ROJO.mamori;
+  var fk=furinK();if(fk==='rin'&&e.type!=='boss')v*=FURIN.rin;if(fk==='zan'&&e.type==='boss')v*=FURIN.zan;   /* 信玄の林・山 */   /* 氏康の籠城: 敵みんなの守りが上がる */
   if(e.rush&&G.tut===2)v*=TUT_RUSH.guard;
   if(e.kori>0&&!quiet&&src&&G.t>e.koriT0)v*=koriBreak(e);
   if(e.gunW>G.t&&src)v*=1.25;
@@ -3887,6 +4077,7 @@ function hataNear(e,l){for(var i=0;i<l.length;i++){var q=l[i];if(q===e)continue;
 /* 竹束に防がれる飛び道具の家来(矢・弾・手裏剣・鷹)。大筒の砲弾と焙烙玉は竹束ごと吹き飛ばすので防がれない */
 var TAKE_TOBI={yumi:1,teppo:1,ninja:1,takajo:1};   /* 前は TOBI という名で、飛ぶ斬撃の TOBI を上書きしていた(飛ぶ斬撃の威力が数にならなかった) */
 function killed(e,src){
+  if(e.b.haze&&!e.hazed)hazeBaku(e,false,src);   /* 爆ぜ兵: 届く前に倒すと、その場で爆ぜて周りの敵を巻き込む */
   if(e.b.oki&&!e.okita&&!(e.burn>0)&&!(e.poison>0)&&!G.won){okiru(e);return;}   /* 一領具足: 火も毒も回っていなければ、倒れても一度だけ起き上がる */
   kataKill(e,src);
   if(e.type!=='boss'){var tr=G.taore||(G.taore=[]);tr.push({type:e.type,x:e.x,y:e.y,gt:G.t,kesu:(e.burn>0||e.poison>0)?1:0});if(tr.length>30)tr.shift();}   /* 元親の再起のための控え */
@@ -3988,8 +4179,11 @@ function useSkill(u){
       muzzle(u.x,u.y-u.b.h*.5-4,true,-Math.PI/2);G.shake=Math.max(G.shake,.15);
       for(var q3=0;q3<l3.length;q3++){var e3=l3[q3];if(e3.hp<=0)continue;var o3=atkOf(u,e3);ln(u.x,u.y-14,e3.x,e3.y,'#ffe9a8');spark(e3.x,e3.y-e3.r*.3,'#ffe9a8');hit(e3,o3.a*tw3,u,o3.good);if(n3===tn3-1&&perk(u,2)&&e3.hp>0)ignite(e3,u,o3.a*.3,4);}});})(k3,l);
   }else if(u.type==='daiku'){
-    G.fence.max+=(wz(u)>=1?300:200)*u.atkMul;G.fence.hp=G.fence.max;u.rb=0;G.moat+=wz(u)>=2?2:1;if(wz(u)>=3)G.sakuHalf=G.t+6;
-    ring(W/2,FENCE_Y,150,'#e8c98a');for(i=0;i<5;i++)thud(W/2-88+i*44,FENCE_Y-4,i*.06);txt(W/2,FENCE_Y-14,'柵を張り直した','#e8c98a',true);
+    var tkAdd=(wz(u)>=1?300:200)*u.atkMul,tkM0=G.fence.max,tkH=wz(u)>=2?2:1;
+    G.fence.max+=tkAdd;G.fence.hp=G.fence.max;u.rb=0;G.moat+=tkH;if(wz(u)>=3)G.sakuHalf=G.t+6;
+    G.sakuKata=(G.sakuKata||0)+1;G.sakuNobi={t0:G.t,r:tkM0>0?tkM0/G.fence.max:0};   /* 耐久の棒が金に光って伸びる(1.2秒) */
+    /* 知らせ(2026-12-10 ユーザーの指摘「大工のスキルが分かりづらい」): 強くなった事と、どれだけかを出す。効き目と数字は前のまま */
+    ring(W/2,FENCE_Y,150,'#e8c98a');for(i=0;i<5;i++)thud(W/2-88+i*44,FENCE_Y-4,i*.06);txt(W/2,FENCE_Y-30,'柵を固めた 耐久+'+Math.round(tkAdd),'#ffe08a',true);txt(W/2,FENCE_Y-12,'堀を'+(tkH>1?'2段':'')+'深くした','#9fd8ff');
     if(perk(u,1))summon('yagura',UY-400,30);
   }else if(u.type==='gunshi'){
     for(i=0;i<G.enemies.length;i++){var ge=G.enemies[i];if(ge.hp<=0)continue;ge.stun=Math.max(ge.stun,ge.type==='boss'?1.5:(wz(u)>=1?4:3));if(wz(u)>=3)ge.gunW=G.t+(wz(u)>=1?4:3);ring(ge.x,ge.y,16,'#b8a8ff');}
@@ -4082,7 +4276,9 @@ var BUTAI={
  motonari:{ie:'mori',c1:'#141c28',c2:'#6f86a0',hika:'200,220,255',kamon:'mitsuboshi',mau:'kinpun',futa:'安芸の謀神',waza:['hakari','謀で家来ひとりを縛る。姫の祈りで解ける'],hito:'安芸から中国地方を治めた、毛利家の当主',iu:['すべては、','わしの手のひら']},
  motochika:{ie:'chosokabe',c1:'#1c0e06',c2:'#b4582c',hika:'255,170,110',kamon:'katabami',mau:'kinpun',futa:'土佐の鬼若子',waza:['saiki','倒れた兵を起こす。火か毒で倒せば起きない'],hito:'土佐から四国に力を広げた、長宗我部家の当主',iu:['土佐の兵は、','倒れても立つ']},   /* 軍の色は柿色と黒(イラストの決め)。二つ名はディレクションの決め(2026-12-08) */
  katsuie:{ie:'shibata',c1:'#120c06',c2:'#a87a3a',hika:'255,214,140',kamon:'karigane',mau:'kinpun',futa:'鬼柴田',waza:['kakare','体力が減るほど暴れ、周りの兵も勢いづく'],hito:'越前を任された、織田家の猛将',iu:['かかれ柴田の槍、','受けてみよ']},
- magoichi:{ie:'saika',c1:'#140c1e',c2:'#8a5ab8',hika:'220,190,255',kamon:'maru',mau:'kinpun',futa:'八咫烏の頭目',waza:['sogeki','時々、いちばん Lv の高い家来に照準を付けて撃つ'],hito:'紀伊の鉄砲衆、雑賀衆の頭目',iu:['この一発、','外しはせぬ']}};   /* 二つ名「八咫烏の頭目」と、お助けにした時の奥義「千挺撃ち」は、ユーザーの決め(2026-12-09)。お助け(HELPERS)にはまだ入れていない。家紋の絵がまだ無いので、仮の丸 */   /* 軍の色は黒漆と金茶(イラストの決め)。二つ名はディレクションの決め(2026-12-08) */   /* 二つ名はユーザーの決め(2026-12-02) */   /* 二つ名はユーザーの了承済み(2026-12-02) */
+ magoichi:{ie:'saika',c1:'#140c1e',c2:'#8a5ab8',hika:'220,190,255',kamon:'maru',mau:'kinpun',futa:'八咫烏の頭目',waza:['sogeki','時々、いちばん Lv の高い家来に照準を付けて撃つ'],hito:'紀伊の鉄砲衆、雑賀衆の頭目',iu:['この一発、','外しはせぬ']},
+ hisahide:{ie:'matsunaga',c1:'#14120e',c2:'#8a7a5a',hika:'255,150,90',kamon:'maru',mau:'kinpun',futa:'大和の梟雄',waza:['haze','時々、爆ぜ兵を左右に呼ぶ'],hito:'大和を治め、信長に二度背いた武将',iu:['この城もろとも、','爆ぜてくれよう']},
+ shingen:{ie:'takeda',c1:'#2a0806',c2:'#b02a1a',hika:'255,110,70',kamon:'maru',mau:'kinpun',futa:'甲斐の虎',waza:['furin','陣を風・林・火・山と順に替える'],hito:'甲斐を治め、騎馬で名を馳せた武将',iu:['動かざること、','山の如し']}};   /* 二つ名「甲斐の虎」はおすすめ(ディレクションが決める)。家紋(武田菱)の絵がまだ無いので仮の丸 */   /* 二つ名「大和の梟雄」は案(ユーザーが決めるまで)。家紋(蔦)の絵がまだ無いので仮の丸 */   /* 二つ名「八咫烏の頭目」と、お助けにした時の奥義「千挺撃ち」は、ユーザーの決め(2026-12-09)。お助け(HELPERS)にはまだ入れていない。家紋の絵がまだ無いので、仮の丸 */   /* 軍の色は黒漆と金茶(イラストの決め)。二つ名はディレクションの決め(2026-12-08) */   /* 二つ名はユーザーの決め(2026-12-02) */   /* 二つ名はユーザーの了承済み(2026-12-02) */
 /* 家紋の仮の形(金の線の絵)。本当の家紋の絵が届くまで使う */
 var KAMON_KARI=(function(){var g='#ffd56a',h='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">',k=[];
   [[50,28],[30,62],[70,62]].forEach(function(p){var x=p[0],y=p[1],pt=[];for(var i=0;i<6;i++){var a=Math.PI/3*i+Math.PI/6;pt.push((x+20*Math.cos(a)).toFixed(1)+','+(y+20*Math.sin(a)).toFixed(1));}
@@ -4104,7 +4300,9 @@ var SHI_WAZA={
  hakari:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#ffe2a0" stroke-width="2.2" stroke-linecap="round"><path d="M2 12c3-5 7-7 10-7s7 2 10 7c-3 5-7 7-10 7s-7-2-10-7z"/><circle cx="12" cy="12" r="3"/></svg>',
  rojo:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#ffe2a0" stroke-width="2.2" stroke-linejoin="round"><path d="M4 20V9l4-3 4 3 4-3 4 3v11z"/><path d="M8 20v-5h8v5M4 12h16"/></svg>',
  saiki:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#ffe2a0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M12 17V6M8 10l4-4 4 4"/></svg>',
- kakare:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#ffe2a0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l7-16 3 7 6-3-5 12"/></svg>'};
+ kakare:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#ffe2a0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l7-16 3 7 6-3-5 12"/></svg>',
+ furin:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#ffe2a0" stroke-width="2.2" stroke-linecap="round"><path d="M4 8c4-3 8 3 12 0s4-2 4-2"/><path d="M4 14c4-3 8 3 12 0s4-2 4-2"/><path d="M6 21l6-6 6 6"/></svg>',
+ haze:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#ffe2a0" stroke-width="2.2" stroke-linecap="round"><circle cx="10" cy="14" r="6"/><path d="M14 9c2-3 4-3 5-5"/><path d="M20 2v2M22 4h-2"/></svg>'};
 function butaiOf(id){return BUTAI[id]||BUTAI.yoshimoto;}
 /* 武将の舞台の絵を読む(canvas 用)。無い絵は読めないだけで、仮の形で描く */
 function loadButai(id){var t=butaiOf(id);if(t.yomu)return;t.yomu=1;
@@ -4139,10 +4337,15 @@ function showBushoIntro(n){
   if(st.mid){var mi=el('img');mi.src='img/ui/eicon_mid.png';mi.alt=st.mid;tr.appendChild(mi);}
   var fb=el('img','bo');fb.src=bface(id);fb.alt=bo.name;tr.appendChild(fb);o.appendChild(tr);
   var sh=el('div','shita');sh.appendChild(btn('sm','戻る',showHome));
-  var sk=shuraKiri(n);if(sk)o.appendChild(sk);
+  /* 修羅の印と説明(2026-12-10 ユーザーの指摘「修羅モードの時の武将戦の扉絵、顔の上に二つ名が重なってしまっている」)。
+     縦の並びに入れると、その高さの分だけ名前の塊が上へ押されて顔に掛かったので、どちらも並びの外に置く:
+     印は上の段の「第○戦」の隣に小さく、説明は出陣のすぐ上の空き(ふつうの時にも空いている帯)に1行だけ。背の低い画面では説明を出さない */
+  if(shuraIku(n)){ik.appendChild(el('span','bsr','修羅'));var kb=shuraKbOf(n);
+    sh.appendChild(el('div','bsrsetu','敵の体力'+SHURA.hp+'倍・攻撃'+SHURA.atk+'倍 / 小判'+(kb>1?kb+'倍':'ふつうの勝ち直しと同じ')));}
   var gb=btn('go','',function(){startBattle(n,shuraIku(n));});gb.appendChild(moji('w_shutsujin','出陣'));sh.appendChild(gb);o.appendChild(sh);
   ov.classList.add('on');
   bushoOki(o,id);   /* 46章 */
+  var bs=o.querySelector('.bsrsetu');if(bs&&bs.getBoundingClientRect().top<tr.getBoundingClientRect().bottom-1)bs.style.display='none';   /* 修羅の説明が敵の丸の並びに掛かる背の低い画面では、説明を出さず印だけ */
 }
 /* 46章: 戦の前の画面の、武将の大きな絵・炎・一言・敵の顔の並びの縮め。showBushoIntro の ov.classList.add('on') の後で呼ぶ */
 /* 一言は BUTAI の iu(武将ごとの2行)から読む。書き換えは BUTAI の所だけでよい */
@@ -4325,11 +4528,12 @@ function pickTarget(e){
   return nearestUnit(e.x,e.y);
 }
 function spawn(type,x,y){
-  var side=type.indexOf('<')>=0?.04:(type.indexOf('>')>=0?.96:null);type=qType(type);   /* 端から出る印(<左・>右) */
+  var side=type.indexOf('<')>=0?.04:(type.indexOf('>')>=0?.96:null),retsu=type.indexOf('^')>=0;type=qType(type);   /* 端から出る印(<左・>右) */
   var b=ET[type],big=(type==='mid'||type==='boss');
   var hm=type==='boss'?b.hm:(big?(1+(G.st.n-1)*.12):G.hpMul*waveMul(G.st.n,G.wave));
   var sp0=spawnPoint(big,side);if(side!=null){var bz=BGZ[bgKey()],br=bgRect();sp0.x=side<.5?Math.max(52,bz.fl?br.x+bz.fl*br.w:0):W-52;sp0.y+=40+Math.random()*30;}   /* 挟み: 道の外、画面の左右の端の野から出る */
   hm*=G.hardH||1;
+  if(retsu&&x==null){if(!(G.retsuT>G.t-1.2))G.retsuX=sp0.x;G.retsuT=G.t;x=G.retsuX;}   /* 列の先頭が筋を決め、続く者は同じ筋から */
   var e={type:type,b:b,age:0,tg:null,x:x!=null?x:sp0.x,y:y!=null?y:sp0.y,hp:b.hp*hm,max:b.hp*hm,
          t:.5,stun:0,slowT:0,flash:0,atkT:0,hitT:0,callT:0,mv:false,flip:G.enemies.length%2===1,r:b.r,poison:0,pdps:0,psrc:null,wm:wmE(type,G.st.tm,G.st.wx),sumT:5};
   G.enemies.push(e);
@@ -4407,7 +4611,7 @@ function update(dt){
     if(u.type==='daiku'){
       var fm=perk(u,2)?375:250;G.thorn=perk(u,0)?10*G.hpMul/1.75*u.atkMul:0;
       if(G.fence.max<fm){if(G.fence.max<=0)txt(W/2,FENCE_Y-14,'柵を建てた','#e8c98a',true);G.fence.hp+=fm-G.fence.max;G.fence.max=fm;}
-      else if(G.fence.hp<=0){u.rb+=dt*u.spd;if(u.rb>=10){u.rb=0;G.fence.hp=G.fence.max*.5;u.atkT=.4;txt(W/2,FENCE_Y-14,'柵を建て直した','#e8c98a',true);}}
+      else if(G.fence.hp<=0){u.rb+=dt*u.spd;if(u.rb>=10){u.rb=0;G.fence.hp=G.fence.max*.5;u.atkT=.4;txt(W/2,FENCE_Y-14,G.sakuKata?'柵を建て直した(固めた分は残る)':'柵を建て直した','#e8c98a',true);}}
       else if(G.fence.hp<G.fence.max){var fr=Math.min(G.fence.max-G.fence.hp,G.fence.max*.06*u.pow*u.spd*backF()*dt);G.fence.hp+=fr;gainXp(u,fr/(G.fence.max*10));}
     }
     u.t-=dt;if(u.t>0)continue;
@@ -4516,6 +4720,7 @@ function update(dt){
     if(e.flash>0)e.flash-=dt;if(e.atkT>0)e.atkT-=dt;if(e.hitT>0)e.hitT-=dt;if(e.callT>0)e.callT-=dt;e.mv=false;
     if(e.poison>0){e.poison-=dt;hit(e,e.pdps*dt,alive(e.psrc)?e.psrc:null,false,true);if(e.hp<=0)continue;if(e.poison<=0){e.pdps=0;e.dosanG=0;}}
     if(e.thaw>0)e.thaw-=dt;if(e.frozen>0)e.frozen-=dt;if(e.kori>0)e.kori-=dt;if(e.kage>0)e.kage-=dt;if(e.dokuW>0)e.dokuW-=dt;if(e.mihoT>0)e.mihoT-=dt;if(e.dokuN>0)e.dokuN=Math.max(0,e.dokuN-dt*.3);
+    if(e.burn>0&&e.b.haze&&!e.hazed){hit(e,e.hp+1,alive(e.bsrc)?e.bsrc:null,false,true);continue;}   /* 爆ぜ兵に火が付くと、その場で爆ぜる */
     if(e.burn>0){e.burn-=dt;hit(e,e.bdps*dt,alive(e.bsrc)?e.bsrc:null,false,true);if(e.hp<=0)continue;
       if(e.bspread>0){e.bspread-=dt;if(e.bspread<=0){var fl=inRange(e.x,e.y,34),fc=0;for(j=0;j<fl.length&&fc<2;j++){var fq=fl[j].e;if(fq===e||fq.burn>0)continue;ignite(fq,e.bsrc,e.bdps*.7,2.5);fq.bspread=0;fc++;}}}
       if(e.burn<=0)e.bdps=0;}
@@ -4532,9 +4737,13 @@ function update(dt){
       else if(e.b.sk==='hakari'){var hv=[];for(j=0;j<5;j++)if(j!==2&&alive(G.units[j])&&!(G.units[j].hakaT>0))hv.push(G.units[j]);shuffle(hv);
         if(hv.length){var hu=hv[0];hu.hakaT=HAKARI.secs;hu.atkT=0;ring(hu.x,hu.y-20,34,'#8fa8c8');txt(hu.x,hu.y-70,'謀','#cfe0ff',true);shirase('hakarigoto',UT[hu.type].name,'が動けない',[hu]);}}
       else if(e.b.sk==='saiki')saikiDo(e);
+      else if(e.b.sk==='furin'){var fi=(FURIN.jun.indexOf(G.furinK)+1)%4;G.furinK=FURIN.jun[fi];var fm=[e];if(G.furinK!=='zan')for(j=0;j<G.enemies.length;j++){var fq=G.enemies[j];if(fq!==e&&fq.hp>0){ring(fq.x,fq.y,fq.r+6,'#ff6a4a');if(fm.length<6)fm.push(fq);}}
+        txt(e.x,e.y-e.r-34,FURIN.na[G.furinK],'#ffd0a0',true);shirase('furin','信玄',' '+FURIN.iu[G.furinK],fm);}   /* 武田信玄: 風→林→火→山 を順に */
+      else if(e.b.sk==='hazeyobi'){var hm=[e];for(j=-1;j<=1;j+=2){var hq=spawn('haze',Math.max(20,Math.min(W-20,e.x+j*38)),e.y+16);if(hq){ring(hq.x,hq.y,18,'#ff7a3a');hm.push(hq);}}shirase('hazeyobi','久秀','が爆ぜ兵を放った',hm);}   /* 松永久秀: 爆ぜ兵を左右に2人 */
       else if(e.b.sk==='sogeki'){var sg=neraiTg();if(sg){e.sogeTg=sg;e.sogeAim=NERAI.bossAim*(G.st.wx==='雨'?NERAI.ame:1);}}
       else if(e.b.sk==='pincer'){for(j=0;j<2;j++){spawn('keiso',14,UY-250-j*30);spawn('keiso',W-14,UY-250-j*30);}ring(14,UY-265,40,'#ff9ad8');ring(W-14,UY-265,40,'#ff9ad8');G.shake=Math.max(G.shake,.12);}
     }}
+    if(e.type==='mid'&&G.st.midSk==='akayobi'&&e.stun<=0){e.akaT=(e.akaT==null?4:e.akaT)-dt;if(e.akaT<=0){e.akaT=AKAYOBI.every;e.callT=.8;var am=[e];G.retsuT=-9;for(j=0;j<AKAYOBI.n;j++){var aq=spawn('akazona^',null,null);if(aq){aq.y-=j*26;am.push(aq);}}txt(e.x,e.y-e.r-30,'赤備え、かかれ！','#ff9a7a',true);shirase('akayobi',G.st.mid,'が赤備えを呼んだ',am);}}   /* 山県昌景: 赤備えを列で呼ぶ */
     if(e.sogeAim>0){e.sogeAim-=dt;if(e.sogeAim<=0){var sq=e.sogeTg;if(alive(sq)){var sd=e.b.atk*G.atkMul*(G.hardA||1)*NERAI.bossMul;shot(e.x,e.y-e.r,sq.x,sq.y-sq.b.h*.5,'#fff0a0',5);boom(sq.x,sq.y-sq.b.h*.5,22);
       if(sq.type==='tono'){G.dmgBy=G.dmgBy||{};G.dmgBy.boss=(G.dmgBy.boss||0)+sd;}hurtUnit(sq,sd);}e.sogeTg=null;}}   /* 孫市の狙撃: 照準が出て NERAI.bossAim 秒後に撃つ */
     e.age+=dt;
@@ -4560,9 +4769,13 @@ function update(dt){
     var big=(e.type==='mid'||e.type==='boss'),rng=e.b.range*e.wm.range;
     var atFence=G.fence.hp>0&&rng===0&&e.y+e.r>=FENCE_Y-2;
     var reach=rng>0?rng:e.r+26;
-    var dmg=e.b.atk*G.atkMul*(G.hardA||1)*e.wm.atk*(1+LATE.atkWave*lateF(G.st.n)*(G.wave-1))*(e.dokuW>0?.8:1)*(e.juzuT>G.t?1-e.juzuR:1)*(e.hataB?HATA.atk:1)*(e.kak?1+KAKARE.atk*e.kak:1);   /* 旗持ちの周り・勝家の段 */   /* 数珠の結界の中は攻撃が落ちる */
-    if(atFence){
-      e.t-=dt;if(e.t<=0){e.t=e.b.cd;e.atkT=.22;G.fence.hp-=dmg*(e.type==='siege'?6*(S.cleared>=ISHIGAKI_OPEN?.5:1):(big?3:1))*(G.sakuHalf>G.t?.5:1);if(G.thorn>0)hit(e,G.thorn,null,false);ring(e.x,FENCE_Y,10,'#c9a36a');if(G.fence.hp<=0){G.fence.hp=0;txt(W/2,FENCE_Y-14,'柵が破られた','#ff8a8a',true);}}
+    var dmg=e.b.atk*G.atkMul*(G.hardA||1)*e.wm.atk*(1+LATE.atkWave*lateF(G.st.n)*(G.wave-1))*(e.dokuW>0?.8:1)*(e.juzuT>G.t?1-e.juzuR:1)*(e.hataB?HATA.atk:1)*(e.kak?1+KAKARE.atk*e.kak:1)*(furinK()==='ka'?FURIN.ka:1);   /* 旗持ちの周り・勝家の段・信玄の火 */   /* 数珠の結界の中は攻撃が落ちる */
+    if(e.b.haze&&(e.hazeT>0||atFence||(!ram&&d<=reach))){   /* 一度火縄に火が付いたら、相手が離れても止まったまま爆ぜる */   /* 爆ぜ兵: 届いたら止まり、火縄が燃える間(HAZE.tame 秒)の後に爆ぜる */
+      if(!(e.hazeT>0))e.hazeT=HAZE.tame*(isAme(G.st.wx)?HAZE.ame:1)+.001;e.hazeT-=dt;e.mv=false;if(e.hazeT<=0)hazeBaku(e,true);
+    }else if(atFence&&e.b.totsu&&!e.totsuD){e.totsuD=1;e.t=e.b.cd;e.atkT=.3;G.fence.hp-=dmg*TOTSU.saku*(G.sakuHalf>G.t?.5:1);ring(e.x,FENCE_Y,22,'#ff5a3a');G.shake=Math.max(G.shake||0,.08);if(G.fence.hp<=0){G.fence.hp=0;txt(W/2,FENCE_Y-14,'柵が破られた','#ff8a8a',true);}   /* 赤備えの突撃(柵) */
+    }else if(atFence){
+      e.t-=dt;if(e.t<=0){e.t=e.b.cd;e.atkT=.22;G.fence.hp-=(e.type==='siege'?6*(S.cleared>=ISHIGAKI_OPEN?.5:1):(big?3:1))*(G.sakuHalf>G.t?.5:1);if(G.thorn>0)hit(e,G.thorn,null,false);ring(e.x,FENCE_Y,10,'#c9a36a');if(G.fence.hp<=0){G.fence.hp=0;txt(W/2,FENCE_Y-14,'柵が破られた','#ff8a8a',true);}}
+    }else if(!ram&&d<=reach&&e.b.totsu&&!e.totsuD){e.totsuD=1;e.t=e.b.cd;e.atkT=.3;var td=dmg*TOTSU.bai;if(tg.type==='tono'){G.dmgBy=G.dmgBy||{};G.dmgBy.akazona=(G.dmgBy.akazona||0)+td;}slash(tg.x,tg.y-tg.b.h*.5,'#ff5a3a',e.x<tg.x?1:-1,true);hurtUnit(tg,td);   /* 赤備えの突撃(家来) */
     }else if(!ram&&d<=reach){
       e.t-=dt;if(e.t<=0&&e.b.nerai){if(!(e.aimT>0))e.aimT=NERAI.aim*(G.st.wx==='雨'?NERAI.ame:1);e.aimTg=tg;e.aimT-=dt;
         if(e.aimT<=0){e.aimT=0;e.t=e.b.cd;e.atkT=.22;shot(e.x,e.y-e.r,tg.x,tg.y-tg.b.h*.5,'#ffe08a',3);
@@ -4571,7 +4784,7 @@ function update(dt){
       else if(e.t<=0){e.t=e.b.cd;e.atkT=.22;if(rng>0)shot(e.x,e.y-e.r,tg.x,tg.y-tg.b.h*.5,'#ffb0a0',2);
         if((rng>0&&G.st.wx==='霧'&&Math.random()<MISS)||(e.kemuT>G.t&&Math.random()<.5))txt(tg.x,tg.y-tg.b.h-6,'外れ','#c9d2da');else{if(tg.type==='tono'){G.dmgBy=G.dmgBy||{};G.dmgBy[e.type]=(G.dmgBy[e.type]||0)+dmg;}if(tg.b)slash(tg.x,tg.y-tg.b.h*.5,'#ff8a70',e.x<tg.x?1:-1,e.type==='mid'||e.type==='boss'||e.type==='juso');hurtUnit(tg,dmg);}}
     }else{
-      var sp=e.b.spd*e.wm.spd*1.15;if(e.slowT>0)sp*=.6;if(e.juzuT>G.t)sp*=1-e.juzuR;
+      var sp=e.b.spd*e.wm.spd*1.15;if(e.slowT>0)sp*=.6;if(e.b.totsu&&!e.totsuD)sp*=TOTSU.spd;var fk=furinK();if(fk==='fu'&&e.type!=='boss')sp*=FURIN.fu;if(fk==='zan'&&e.type==='boss')sp=0;if(e.juzuT>G.t)sp*=1-e.juzuR;
       if(slow>0&&e.y>MOAT_Y&&e.y<MOAT_Y+MOAT_H)sp*=(1-slow);
       if(e.hataB)sp*=HATA.spd;if(e.ikioT>G.t)sp*=KAKARE.ikio;if(e.kak)sp*=1+KAKARE.spd*e.kak;
       if(G.nukaY&&e.type!=='ichiryo'&&e.y>G.nukaY.y&&e.y<G.nukaY.y2)sp*=e.type==='kiba'?NUKA.kiba:NUKA.m;   /* ぬかるみの田 */
@@ -5303,7 +5516,10 @@ function showLuck(list,done,sen){var o=$('ovLuck');o.classList.toggle('sen',!!se
 $('btnLuck').addEventListener('click',function(){if(luckQ.length){luckMiseru();return;}var o=$('ovLuck');o.classList.remove('on','hiraku');var f=luckDone;luckDone=null;if(f)f();});
 function closeRoul(){roulStop=null;roulTimers.forEach(function(t){clearInterval(t);clearTimeout(t);});roulTimers=[];$('ovRoul').classList.remove('on');if(G&&G.mode==='roul')G.mode='play';}
 $('btnRoul').addEventListener('click',function(){if(roulStop)roulStop();else if(Date.now()-roulEnd>500)closeRoul();});   /* 止めた勢いの連打で、結果を見ずに閉じないように */
-$('kujiDai').addEventListener('click',function(){if(roulStop)roulStop();});
+/* 回っている間は、画面のどこを押しても止まる(ユーザーの注文 2026-12-10「止めるボタンはそのまま残すけど、画面のどこをタップしても止まるようにして」)。
+   受けるのは #ovRoul の click だけ(touch と click で二重に止めない)。止めるボタンの押しは、ボタンの方で止めるのでここでは数えない。
+   止まった後(roulStop=null)は何もしない。「続ける」は、止まって .5 秒の後に、ボタンでだけ閉じる */
+$('ovRoul').addEventListener('click',function(ev){if(!roulStop)return;var b=$('btnRoul');if(ev.target===b||b.contains(ev.target))return;roulStop();});
 
 /* ================= 終了処理 ================= */
 /* 負けても育つ(ユーザーの答え 2026-12-01)。負けたとき、戦場にいた殿と家来に経験を渡す。
@@ -5325,7 +5541,7 @@ function finish(win){
   var st=G.st,first=win&&S.cleared<st.n,lines=[],gain=0,tOk=tsutoOpen();   /* 務めは、開いたあとの戦から数える */
   if(win){
     gain=first?(12+st.n*3):(4+st.n);   /* 初めて勝ったとき 12+3n、もう勝った戦いは 4+n */
-    var shuraLuck=null;if(G.shura){gain=Math.round(gain*SHURA.kb);if(!shuraKachi(st.n)){gain+=shuraHatsuKb(st.n);if(!S.shuraKachi)S.shuraKachi=[];S.shuraKachi.push(st.n);shuraLuck='修羅の戦に初めて勝った。小判が増えた';}}
+    var shuraLuck=null;if(G.shura){gain=Math.round(gain*shuraKbOf(st.n));if(!shuraKachi(st.n)){var hk=shuraHatsuKb(st.n);gain+=hk;if(!S.shuraKachi)S.shuraKachi=[];S.shuraKachi.push(st.n);if(hk)shuraLuck='修羅の戦に初めて勝った。小判が増えた';}}
     var luck=[],luckK=[];
     if(G.charm==='fuku'){gain=Math.round(gain*1.5);luck.push('おまじない「福」で、小判が1.5倍になった');}
     if(lucky('otoshimono')){gain*=2;luck.push('道に小判が落ちていた。小判が2倍になった');luckK.push({k:'otoshimono'});}
@@ -5355,7 +5571,7 @@ function finish(win){
   /* 神頼みのための数え: 同じ戦いに続けて負けた回数。勝つと消える */
   if(win)S.ls=null;else if(!G.shura){if(S.ls&&S.ls.n===st.n)S.ls.c++;else S.ls={n:st.n,c:1};}   /* 修羅の負けは数えない */
   if(tOk){var tr=tsutoAdd({de:1,uchi:G.kills,waza:G.tWaza||0,fuda:G.tFuda||0,kachi:win?1:0,sho:win&&(st.boss||st.mid)?1:0});if(tr)G.tsutoTr=tr;}   /* 42章: 結果の文の行はやめ、結果の画面が出た時に知らせる(tsutoShirase) */
-  S.lastLost=win?null:st.n;homeSel=0;
+  S.lastLost=win?null:st.n;homeSel=(win&&G.shura)?st.n+1:0;   /* 修羅で勝った時は、修羅を選んだまま次の戦(第n+1戦)を出す(ユーザーの注文 2026-12-09)。修羅で選べない戦ならふつうで出る */
   emakiCheck();   /* 絵巻: Lv の区切りを越えた家来の話を開く(出すのは結果の画面を閉じたあと) */
   save();
   G.cheerMsg=win?(st.boss?ET.boss.name+'、討ち取ったり！':'敵は退いた。勝ち戦じゃ！'):'無念…　殿が倒れた';
@@ -5852,7 +6068,7 @@ function tenshuBossen(o,st,ik,e){
   o.style.setProperty('--bc1',b.c1);o.style.setProperty('--bc2',b.c2);o.style.setProperty('--bhika',b.hika||'255,120,90');
   var so=el('div','bossora');so.style.background='linear-gradient(180deg,'+hexA(b.c1,.82)+' 0%,'+hexA(b.c2,.5)+' 45%,'+hexA(b.c2,0)+' 100%)';
   o.insertBefore(so,o.querySelector('.bgtint'));
-  ik.classList.add('bossen');ik.insertBefore(el('span','bsen','武将の戦'),ik.firstChild);
+  ik.classList.add('bossen');ik.insertBefore(raishuEl(),ik.firstChild);
   e.classList.add('bossen');
 }
 function showHome(){
@@ -5887,7 +6103,7 @@ function showHome(){
   var fr=el('div','hfuda2'),ik=el('div','ikf');
   var pv=maruShirushi(btn('ya','◀',function(){homeSel=n-1;homeQuiet=true;showHome();}));if(pv.setAttribute)pv.setAttribute('aria-label','前の戦へ');if(n<=1)pv.disabled=true;
   var e=ikusaSam(st,btn('e','',showStageList));e.appendChild(el('span','erabu2','戦を選ぶ'));e.setAttribute('aria-label','戦を選ぶ(今は 第'+kanNum(n)+'戦 '+st.name+')');ik.appendChild(e);
-  var mae=el('div','mae');mae.appendChild(el('span','no','第'+kanNum(n)+'戦'));
+  var mae=el('div','mae'),hsk=homeShura(n,ik);mae.appendChild(el('span','no','第'+kanNum(n)+'戦'));ik.appendChild(hsk);   /* 「ふつう | 修羅」は札の上の縁に(ユーザーの見本 2026-12-10)。札の中は 第○戦・名・出陣 の3段 */
   var mei=el('span','mei '+ikusaFont(st));if(st.tm==='夜')mei.appendChild(shiImg('yoru'));
   mei.appendChild(el('span',null,st.name));
   var wk=SHIRUSHI[st.wx];if(wk&&!(st.wx==='晴れ'&&st.tm==='夜'))mei.appendChild(shiImg(wk));
@@ -5895,7 +6111,8 @@ function showHome(){
   var go=btn('shutsujin','',function(){showIntro(n);});
   go.appendChild(el('i','hana'));go.appendChild(mojiIn('b','w_shutsujin','出陣'));go.appendChild(el('i','hana'));go.setAttribute('aria-label','出陣');
   mae.appendChild(go);ik.appendChild(mae);
-  var tag=n===S.lastLost?'再挑戦':(n<=S.cleared?(shuraIku(n)?'修羅':'もう一度'):'');if(tag)ik.appendChild(el('span','tag',tag));
+  /* 右上の小札(修羅・もう一度・再挑戦)は出さない(ユーザーの決定 2026-12-09・2026-12-10「再挑戦マークはいらない」) */
+  hsk.nuri();
   var tkOwari=TAIKEN&&n>=PLAY_N&&S.cleared>=PLAY_N;   /* 体験版の最後の戦に勝った後は、▶ で「続きはアプリで」を出す */
   var nx=maruShirushi(btn('ya','▶',function(){if(tkOwari){taikenShirase();return;}homeSel=n+1;homeQuiet=true;showHome();}));if(nx.setAttribute)nx.setAttribute('aria-label','次の戦へ');if(n>=mx&&!tkOwari)nx.disabled=true;
   fr.appendChild(pv);fr.appendChild(ik);fr.appendChild(nx);o.appendChild(fr);
@@ -5985,7 +6202,7 @@ function showStageList(){
   var CHAP=[],g=null,selB=null;
   SHOU.forEach(function(c){var l=CHAP[CHAP.length-1];if(l&&l.mi===c.mi)l.to=c.to;else CHAP.push({from:c.from,to:c.to,mi:c.mi});});
   STAGES.forEach(function(st){
-    if(TAIKEN&&st.n>PLAY_N+5)return;   /* 体験版は、遊べる戦の後に次の章の5戦だけ「支度中」で見せる */
+    if(st.n>PLAY_N+5)return;   /* 遊べる戦の後に次の章の5戦だけ「支度中」で見せる(表を先の章まで組んでも、一覧に出すのは次の章まで。2026-12-10) */
     CHAP.forEach(function(c){if(c.from===st.n){nk.appendChild(el('div','shou',c.mi+' 第'+c.from+'〜'+c.to+'戦'));g=el('div','grid');nk.appendChild(g);}});
     if(st.n>PLAY_N){var sb=el('button','shitaku'),ss=el('span','sam');ss.style.backgroundImage='url(img/'+bgFileOf(st)+'.jpg)';ss.appendChild(el('span','shitaku_mi','支度中'));sb.appendChild(ss);
       sb.appendChild(el('span','no','第'+st.n+'戦'));sb.appendChild(el('span','nm',st.name));if(TAIKEN)sb.addEventListener('click',taikenShirase);else sb.disabled=true;g.appendChild(sb);return;}   /* 体験版は、押すと「続きはアプリで」 */
@@ -6000,7 +6217,7 @@ function showStageList(){
       im.style.height=Math.min(88,z.h)+'%';im.style.transform='translateX(calc(-50% + '+z.dx+'%))';sm.appendChild(im);});
     sm.appendChild(shirushiOf(st));b.appendChild(sm);
     b.appendChild(el('span','no','第'+st.n+'戦'));b.appendChild(el('span','nm',st.name));
-    if(shuraKachi(st.n)){var sri=el('span','srk','修');sri.setAttribute('aria-label','修羅に勝った');sm.appendChild(sri);}
+    if(done){var hn=el('span','han');hn.appendChild(hankoEl('sumi','済','ふつうで勝った'));if(shuraKachi(st.n))hn.appendChild(hankoEl('shura','修羅','修羅で勝った'));b.appendChild(hn);if(shuraKachi(st.n))b.classList.add('han2');}   /* 勝った戦の判子(済・修羅の順に右下へ。2026-12-10 ユーザーの注文) */
     if(!open)b.disabled=true;b.addEventListener('click',function(){homeSel=st.n;homeQuiet=true;showHome();});g.appendChild(b);if(st.n===homeSel)selB=b;});
   /* 表の終わりまで遊べる時も、次の章(5戦)を「支度中」で見せる。名前と戦場はまだ無いので、戦場は最後の戦のものを暗くして使い、名は「？」 */
   if(PLAY_N>=STAGES.length){var n0=STAGES.length,lb=bgFileOf(STAGES[n0-1]);nk.appendChild(el('div','shou','まだ見ぬ敵 第'+(n0+1)+'〜'+(n0+5)+'戦'));g=el('div','grid');nk.appendChild(g);
@@ -6047,7 +6264,7 @@ function showIntro(n){
     p.appendChild(el('div','box',yo.how));
   }
   var tk=tenkiBlock(st.tm,st.wx);if(tk)p.appendChild(tk);
-  var sk=shuraKiri(n);if(sk)p.appendChild(sk);   /* 修羅の切り替えは、天気の段のすぐ下(中身の中)。下の帯に入れると、敵と道具の列が帯の後ろに隠れた */   /* 天気の効き目は、敵と味方に分けた丸い絵と短い言葉で見せる */
+  var sk=shuraShirushi(n);if(sk)p.appendChild(sk);   /* 修羅の切り替えは、天気の段のすぐ下(中身の中)。下の帯に入れると、敵と道具の列が帯の後ろに隠れた */   /* 天気の効き目は、敵と味方に分けた丸い絵と短い言葉で見せる */
   var er=el('div','row');
   Object.keys(tekiWari(st)).forEach(function(k){er.appendChild(wakuOf('img/ui/eicon_'+k+'.png',ET[k].name,null,jiIcon(ET[k].ch)));});   /* 印の絵が無い敵(水軍兵)は丸に字 */
   if(st.mid)er.appendChild(wakuOf('img/ui/eicon_mid.png',st.mid));
@@ -6746,7 +6963,7 @@ function draw(){
       if(stt)statusBack(stt,e.x,efoot,sh,sh*.36,now,esd);
       drawn=sprite(ek,e.x+(e.hitT>0?Math.sin(e.hitT*70)*1.5:0),efy-bob+lunge,sh,ea,e.flip&&e.type!=='boss',wm?Math.cos(wph)*wk.rot:0,wm?1+Math.cos(wph*2)*wk.sq:0,
         stt?{col:STC[stt].col,a:STC[stt].a*(stt==='fire'?.8+.2*Math.sin(now/90+esd*9):1)}:(ougiYami(e)?{col:'#141838',a:.55}:null));
-      if(drawn){ecy=efoot-sh/2;etop=efoot-sh;e.topY=etop;if(e.type==='hata')hataWa(e.x,efoot,ea);if(e.type!==eKari(e.type)&&(e.type==='hata'||e.type==='ichiryo'||e.type==='nerai'))kariShirushi(e,etop,ea);if(e.type==='takeba'&&eKari('takeba')!=='takeba')takeKari(e.x,efy-bob+lunge,sh,ea);}
+      if(drawn){ecy=efoot-sh/2;etop=efoot-sh;e.topY=etop;if(e.type==='hata')hataWa(e.x,efoot,ea);if(e.type!==eKari(e.type)&&(e.type==='hata'||e.type==='ichiryo'||e.type==='nerai'||e.type==='haze'||e.type==='akazona'))kariShirushi(e,etop,ea);if(e.type==='takeba'&&eKari('takeba')!=='takeba')takeKari(e.x,efy-bob+lunge,sh,ea);}
     }
     if(!drawn){
       ctx.globalAlpha=ea;
@@ -6898,6 +7115,9 @@ function draw(){
     if(nine('boss_waku',16,52,328,14,[0,47,0,48],[0,15.7,0,16])){ctx.fillStyle=bcol;ctx.fillRect(31.3,56.6,297.4*bp,4.7);}else bar(40,55,W-80,7,bp,bcol);
     ot(bossE.type==='boss'?ET.boss.name:st.mid,180,59,'bold 9px '+GO,'#fff');}
   var ibd=itemButtons();
+  /* 波の帯(「第2波」など)。道具の札があっても無くても幅いっぱいに描き、字は画面の真ん中(ユーザーの指摘 2026-12-10「第2波の枠、文字がセンターからずれている」)。
+     道具が2つ以上あると札(y=76 から 42 ずつ下)が帯(y=150〜190)に掛かるので、帯は札より先に描いて札を前に出し、札がある時は字の幅を左右 56 ずつ空けて札に潜らせない */
+  if(G.banner&&!G.shirase){ctx.textAlign='center';ctx.textBaseline='middle';if(!nine('shirase_obi',0,150,W,40,[0,172,0,155],[0,57.3,0,51.7])){ctx.fillStyle='rgba(0,0,0,.7)';ctx.fillRect(0,150,W,40);}ctx.fillStyle=G.banner.small?'#9ff0ff':'#ff9ad8';ctx.font='bold '+(G.banner.small?14:18)+'px '+GO;ctx.fillText(G.banner.s,W/2,171,W-(ibd.length?112:16));}
   for(var bi=0;bi<ibd.length;bi++){var ib=ibd[bi],iau=!!ITEMS[ib.k].auto,iok=iau?!G.autoRev:G.used<BAG_MAX,iim=IMG['ui_item_'+ib.k];
     if(!uimg(iok?'item_btn':'item_btn_off',ib.x,ib.y,40,38)){rr(ib.x,ib.y,ib.w,ib.h,7);ctx.fillStyle=iok?'rgba(28,22,17,.85)':'rgba(28,22,17,.45)';ctx.fill();ctx.strokeStyle=iok?'#d9a441':'#6b5a3a';ctx.lineWidth=1.5;ctx.stroke();}
     if(iim&&iim.complete&&iim.naturalWidth){var isc=24/Math.max(iim.naturalWidth,iim.naturalHeight),iiw=iim.naturalWidth*isc,iih=iim.naturalHeight*isc;ctx.globalAlpha=iok?1:.45;ctx.drawImage(iim,ib.x+20-iiw/2,ib.y+16-iih/2,iiw,iih);ctx.globalAlpha=1;}
@@ -6919,7 +7139,6 @@ function draw(){
     else{ctx.fillStyle='rgba(8,12,28,.45)';ctx.beginPath();ctx.arc(fcx,fcy,15,0,6.283);ctx.fill();otNaka('×2',fcx,fcy,'bold 13px '+GO,'#9a8f78');lockMark(FAST.x+31,FAST.y+31);}}
   }
   drawShirase(now);drawHashiS();matoTip();
-  if(G.banner&&!G.shirase){var bx=ibd.length?48:0;if(!nine('shirase_obi',bx,150,W-bx,40,[0,172,0,155],[0,57.3,0,51.7])){ctx.fillStyle='rgba(0,0,0,.7)';ctx.fillRect(bx,150,W-bx,40);}ctx.fillStyle=G.banner.small?'#9ff0ff':'#ff9ad8';ctx.font='bold '+(G.banner.small?14:18)+'px '+GO;ctx.fillText(G.banner.s,(bx+W)/2,171,W-bx-16);}
   if(G.mode==='cheer'){
     var ca=Math.min(1,G.cheerT/.6),cy0=H*.36;
     /* 勝利・敗北の帯(obi_shori・obi_haiboku)は、決まった高さの1本の絵。縦にも横にも伸ばさず、絵の比のまま画面の幅に収めて置く
@@ -6995,8 +7214,8 @@ function keraiTachi(hon,t,has){
   var e=el('img','e'+(has?'':' mada'));moto(e);var e2=null;
   if(dan!==mae){e.src=tachiSrc(t,mae);e2=el('img','e e2');moto(e2);e2.src=tachiSrc(t,dan);}else e.src=tachiSrc(t,dan);
   ug.appendChild(e);if(e2)ug.appendChild(e2);bx.appendChild(ug);
-  if(dan)bx.appendChild(el('div','wa'));   /* 足もとの金の輪 */
-  if(dan>mae){var hr=el('div','hiro');hr.appendChild(el('i'));bx.appendChild(hr);
+  if(dan)bx.insertBefore(el('div','wa'),ug);   /* 足もとの金の輪。絵(.ug)より前に置き、絵の後ろ(地面)に描く(ユーザーの指摘 2026-12-10「金の輪っかがイラストの上に出ている」) */
+  if(dan>mae){var hr=el('div','hiro');hr.appendChild(el('i'));bx.insertBefore(hr,ug);   /* 広がる輪も絵の後ろ */
     [[-3.6,6.5,1.1],[3.2,8.6,.8],[-2.4,10.8,.7],[3.9,4.4,.9]].forEach(function(p,j){var k=el('div','kkira');k.style.cssText='left:calc(50% + '+(p[0]-p[2]/2)+'em);bottom:'+p[1]+'em;width:'+p[2]+'em;height:'+p[2]+'em;animation-delay:'+(.4+j*.12).toFixed(2)+'s';bx.appendChild(k);});
     var ob=el('div','obi3');ob.appendChild(el('span',null,'姿が変わった'));ob.appendChild(el('b',null,'極 '+GOKU_JI[dan]+'段'));bx.appendChild(ob);}
   hon.appendChild(bx);
@@ -7212,6 +7431,9 @@ var SHIRASE={
   hakarigoto:  {m:['daiji_hakarigoto'],             c:'176,146,255'},
   saiki:       {m:['daiji_saiki'],                  c:'255,170,90'},   /* 元親の再起 */
   kakare:      {m:['daiji_kakare'],                 c:'255,96,64'},    /* 勝家のかかれ柴田 */
+  furin:       {m:['daiji_furin'],                  c:'255,106,74'},   /* 信玄の風林火山(作字はまだ。届くまで字で) */
+  akayobi:     {m:['daiji_akazonae'],               c:'255,90,58'},    /* 山県昌景が赤備えを呼ぶ(作字はまだ) */
+  hazeyobi:    {m:['daiji_hazeyobi'],               c:'255,122,58'},   /* 久秀が爆ぜ兵を放つ(作字はまだ。届くまで字で「爆ぜ兵」) */
   kiwami:      {m:['daiji_kiwami'],                 c:'255,214,90'}    /* 型の極み */
 },SHIRASE_T={iri:.3,owari:1.8,kie:.3,y:.2,h:48};
 ['daiji_chinori','daiji_kasei','daiji_kamidanomi','daiji_omamori','daiji_shutsugen','daiji_rojo','daiji_hakarigoto','daiji_saiki','daiji_kakare','daiji_kiwami'].forEach(function(k){if(IMG['moji_'+k])return;var im=new Image();im.src='img/moji/'+k+'.png';IMG['moji_'+k]=im;});
@@ -7254,7 +7476,7 @@ function drawShirase(now){var c=G&&G.shirase;if(!c||c.t<0||G.ougi||G.ougiB||G.mo
   if(c.hib&&hit<.6){ctx.save();ctx.globalCompositeOperation='lighter';c.hib.forEach(function(p){var r=p.v*hit*(1-hit*.6);ctx.globalAlpha=a*(1-hit/.6);ctx.fillStyle=p.z>3.5?'#fff6d0':'rgb('+col+')';ctx.beginPath();ctx.arc(W/2+Math.cos(p.a)*r*1.6,y0+Math.sin(p.a)*r*.7,p.z,0,6.283);ctx.fill();});ctx.restore();}
   /* 作字(絵が無ければ字で) */
   var mw=shiraseMoji(d.m,W/2,y0,T.h*s,W-48);
-  if(mw===false){ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='900 '+Math.round(34*s)+'px '+GO;ctx.lineJoin='round';ctx.lineWidth=6;ctx.strokeStyle='#120c04';var t0=d.m.map(function(k){return ({daiji_chinori:'地の利',daiji_kasei:'加勢',daiji_kamidanomi:'神頼み',daiji_omamori:'御守',daiji_shutsugen:'出現',daiji_rojo:'籠城',daiji_hakarigoto:'謀',daiji_saiki:'再起',daiji_kakare:'かかれ柴田',daiji_kiwami:'極み'})[k];}).join(' ');
+  if(mw===false){ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='900 '+Math.round(34*s)+'px '+GO;ctx.lineJoin='round';ctx.lineWidth=6;ctx.strokeStyle='#120c04';var t0=d.m.map(function(k){return ({daiji_chinori:'地の利',daiji_kasei:'加勢',daiji_kamidanomi:'神頼み',daiji_omamori:'御守',daiji_shutsugen:'出現',daiji_rojo:'籠城',daiji_hakarigoto:'謀',daiji_saiki:'再起',daiji_kakare:'かかれ柴田',daiji_kiwami:'極み',daiji_hazeyobi:'爆ぜ兵',daiji_furin:'風林火山',daiji_akazonae:'赤備え'})[k];}).join(' ');
     ctx.strokeText(t0,W/2,y0);ctx.fillStyle='#ffd84a';ctx.fillText(t0,W/2,y0);mw=ctx.measureText(t0).width;ctx.restore();}
   /* ×2: 作字の右肩に */
   if(c.n>1){var bs=c.bump!=null&&c.bump<.25?1+.3*Math.sin(c.bump/.25*Math.PI):1;ctx.save();ctx.translate(W/2+mw/2+16,y0-14);ctx.scale(bs,bs);ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='900 italic 20px '+GO;ctx.lineJoin='round';ctx.lineWidth=5;ctx.strokeStyle='#120c04';ctx.strokeText('×'+c.n,0,0);ctx.fillStyle='rgb('+col+')';ctx.fillText('×'+c.n,0,0);ctx.restore();}
