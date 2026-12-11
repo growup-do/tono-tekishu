@@ -836,7 +836,16 @@ button.go.fude_b{font-weight:800;font-size:1.25em;letter-spacing:.2em}
   border-style:solid;border-width:0 1.95em 0 2.06em;border-image:url(img/ui/kofuda.png) 0 73 0 77 fill / 0 1.95em 0 2.06em stretch;
   filter:drop-shadow(0 .2em .3em rgba(0,0,0,.6));animation:kfudaIn .5s .25s ease-out both}
 @keyframes kfudaIn{from{opacity:0}to{opacity:1}}
-.kido.taiken p{margin-top:1.3em}
+.kido.taiken .otoerabi{margin-top:1.1em}
+/* 音のあり・なしを選ぶ所(題字の下)。枠は付けない。ボタンは今の決定のボタン(金)と普通のボタンの絵。指で押しやすい高さ(3.1em ≒ 50px より上) */
+.kido{cursor:default}
+.kido .otoerabi{display:flex;flex-direction:column;align-items:center;width:14.5em;max-width:calc(100% - 2em);margin-top:1.4em;animation:kfudaIn .5s .3s ease-out both}
+.kido .otoerabi p{animation:none;margin:0 0 .7em;padding-left:.12em;font:700 .82em var(--go);letter-spacing:.12em;color:#ffe2a0;text-shadow:0 .08em .12em rgba(0,0,0,.85)}
+.kido .otoerabi button{height:3.1em;margin:.25em 0;display:flex;align-items:center;justify-content:center;gap:.35em;font-size:1em}
+.kido .otoerabi button img{width:1.45em;height:1.45em;flex-shrink:0}
+.kido .otoerabi button b{font-weight:900;font-size:1.1em;letter-spacing:.08em}
+.kido .otoerabi button span{font-size:.86em;letter-spacing:.06em}
+.kido .otoerabi button:not(.kettei) img{opacity:.85}
 /* Google アナリティクスの断り書き(体験版で番号がある時だけ)。起動の画面のいちばん下に小さく。題字と「体験版」の札には掛からない */
 .kido .ga-kotowari{position:absolute;left:0;right:0;bottom:calc(.7em + env(safe-area-inset-bottom,0px));padding:0 1.2em;text-align:center;
   font:500 .58em/1.5 var(--go);letter-spacing:.04em;color:rgba(255,226,160,.5);pointer-events:none}
@@ -2036,7 +2045,9 @@ var YARINAOSHI=DEV;
    倍速でも音の高さは変えない(時は AudioContext の時計で測るので、戦の速さに引かれない)。
    同じ音は OTO.KAN 秒の内に重ねない。同時に鳴る音は OTO.MAX まで。主の出口に圧縮をかけて、大勢倒れても耳に痛くしない */
 var OTO={ctx:null,shu:null,se:null,bgm:null,noi:null,last:{},nNow:0,MAX:10,KAN:.05,BGM_V:.22,sageT:0};
+var OTO_MACHI=false;   /* 起動の画面で音のあり・なしを選ぶまでは true。その間は音の箱を開かない(音を1つも鳴らさない)。音のファイルの読み込みは先に進める */
 function otoHajime(){
+  if(OTO_MACHI)return;
   var c=OTO.ctx;
   if(c){if(c.state!=='running'&&!document.hidden&&c.resume)c.resume();return;}
   var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
@@ -5906,6 +5917,7 @@ function effectsOf(u){
 /* ===== 一時停止 =====  戦いを止めて、戻るか、やめるかを選ぶ。閉じるのはボタンだけ(Esc や外側では閉じない) */
 var quitArmed=false;
 /* 音を消すボタン。S.mute を切り替えて保存し、印を替える。今はゲームに音がないので、切り替えて覚えるだけ。BGM や効果音を付けたら、鳴らす所で S.mute を見て黙る */
+function otoBtnNaosu(){if(typeof document==='undefined'||!document.querySelectorAll)return;var bs=document.querySelectorAll('button.oto');for(var i=0;i<bs.length;i++){var im=bs[i].querySelector('img');if(im)im.src='img/ui/'+(S.mute?'oto_nashi':'oto_ari')+'.png';if(bs[i].setAttribute)bs[i].setAttribute('aria-label',S.mute?'音を出す':'音を消す');}}
 function otoBtn(){var b=el('button','oto'),im=el('img');im.alt='';b.appendChild(im);
   function hyoji(){im.src='img/ui/'+(S.mute?'oto_nashi':'oto_ari')+'.png';if(b.setAttribute)b.setAttribute('aria-label',S.mute?'音を出す':'音を消す');}
   b.addEventListener('click',function(e){if(e&&e.stopPropagation)e.stopPropagation();S.mute=!S.mute;save();hyoji();otoMute();});hyoji();return b;}
@@ -7056,9 +7068,16 @@ function showHome(){bgmKake('shiro');
     /* 戦の名前が札からはみ出すときは、字を縮める */
     var room=mae.clientWidth-6;if(mei.scrollWidth>room+1)mei.style.fontSize=(room/mei.scrollWidth).toFixed(3)+'em';}
   /* 題字と、城に戻ったときの案内 — 今のまま */
-  if(bootTitle){bootTitle=false;var kd=el('div','kido'),kdi=el('img');kdi.alt='殿、敵襲でござる！';kdi.src='img/ui/daiji.png';kd.appendChild(kdi);if(TAIKEN){kd.classList.add('taiken');kd.appendChild(el('span','kfuda','体験版'));}kd.appendChild(el('p',null,'画面を押して始める'));
+  if(bootTitle){bootTitle=false;var kd=el('div','kido'),kdi=el('img');kdi.alt='殿、敵襲でござる！';kdi.src='img/ui/daiji.png';kd.appendChild(kdi);if(TAIKEN){kd.classList.add('taiken');kd.appendChild(el('span','kfuda','体験版'));}/* 音のあり・なしを選んでから始める(2026-12-11 ユーザーの声「このゲームは音が出ます。音量のオンオフをまずは選べる形にしてからゲーム起動するようにして」)。
+       画面のどこを押しても始まる形はやめ、2つのボタンだけで始まる。前に選んだ方(S.mute)を決定のボタンにする。初めては「音あり」。
+       「音あり」を押した操作の中で音の箱を開く(iPhone の Safari は、押した操作の中で開かないと鳴らない) */
+    OTO_MACHI=true;var oe=el('div','otoerabi');oe.appendChild(el('p',null,'このゲームは音が出ます'));
+    var hajimeru=function(nashi){if(!OTO_MACHI)return;OTO_MACHI=false;S.mute=!!nashi;save();if(!nashi)otoHajime();otoMute();otoBtnNaosu();gaOkuru('game_start');kd.classList.add('kieru');setTimeout(function(){if(kd.parentNode)kd.parentNode.removeChild(kd);if(keraiOld()||buguOld())showHome();},400);};
+    [[false,'oto_ari','音あり','で始める'],[true,'oto_nashi','音なし','で始める']].forEach(function(a){var b=el('button',(!!S.mute===a[0])?'kettei':null),im=el('img');im.alt='';im.src='img/ui/'+a[1]+'.png';b.appendChild(im);b.appendChild(el('b',null,a[2]));b.appendChild(el('span',null,a[3]));if(b.setAttribute)b.setAttribute('aria-label',a[2]+a[3]);
+      b.addEventListener('click',function(e){if(e&&e.stopPropagation)e.stopPropagation();hajimeru(a[0]);});oe.appendChild(b);});
+    kd.appendChild(oe);
     if(GA_ON)kd.appendChild(el('div','ga-kotowari','遊ばれた回数を知るため、Google アナリティクスを使っています'));
-    kd.addEventListener('click',function(){gaOkuru('game_start');kd.classList.add('kieru');setTimeout(function(){if(kd.parentNode)kd.parentNode.removeChild(kd);if(keraiOld()||buguOld())showHome();},400);});o.appendChild(kd);}
+    o.appendChild(kd);}
   if(S.shopTut&&S.navTut!=='shop')S.shopTut=false;
   if(helperShin().length||(S.helpers.length>=2&&!S.swapTut))nbO.classList.add('new');   /* 新しく加わった武将の札の赤丸が残っている間は付いたまま */
   if(S.navTut==='kenchiku'&&!nbs.kenchiku.disabled){nbs.kenchiku.classList.add('new');coachHome(o,nbs.kenchiku,function(f){f.appendChild(el('span','mi','城の建築が開いた'));var d=el('div');d.innerHTML='まずは<b>柵を1段</b>築いてみよう';f.appendChild(d);},function(){if(S.navTut){S.navTut='';S.castleTut=true;save();}},showCastle);}
@@ -8119,7 +8138,7 @@ function loop(ts){
   draw();window.requestAnimationFrame(loop);
 }
 if(IRO_TEST&&/[?&]iro=mihon/.test(window.location.search))setTimeout(iroMihon,500);   /* 色替えの見本を開いて見せる(試し) */
-if(DEV)window.__T={shiroKau:shiroKau,hosei:function(n,m){HOSEI[n]=m;},hoseiMoto:function(n){return HOSEI[n]||1;},shuraHosei:function(n,m){SHURA_HOSEI[n]=m;},shuraHoseiOf:function(n){return SHURA_HOSEI[n]||1;},kyosa:function(f,sh,o,sd,hd){if(sd)Object.keys(sd).forEach(function(k){SODACHI[k]=sd[k];});if(hd!=null)HADOME_SAKI=hd;if(f)Object.keys(f).forEach(function(k){SHOU_BAI[k]=f[k];});if(sh)Object.keys(sh).forEach(function(k){SHURA_SHOU[k]=sh[k];});if(o)Object.keys(o).forEach(function(k){SHURA[k]=o[k];});},fenceY:function(){return FENCE_Y;},hoseiOf:hoseiOf,aratateOk:function(){if(G&&G.mode==='aratate')closeAratate(G.araNow);},tsutoUkeAll:tsutoUkeAll,emaki:emakiOpen,bugu:{init:buguInit,hiku:buguHiku,motsu:buguMotsu,can:buguCan,nokori:buguNokori,of:buguOf},emakiCheck:emakiCheck,emakiThen:emakiThen,buyKerai:buyKerai,KERAI_KAU:KERAI_KAU,kata:function(slot,k,n){var u=G.units[slot];if(!u)return;if(!u.kata)u.kata={};u.kata[k]=n;kimg(k);},unit:function(t,slot){G.units[slot]=makeUnit(t,slot);},pick:openPick,S:function(){return S;},G:function(){return G;},start:startBattle,update:update,choose:choosePick,place:placeAt,closeRoul:closeRoul,proceed:cheerNext,tutOk:tutOk,tutTap:tutSkillTap,skill:useSkill,helper:useHelper,item:useItem,buy:buyItem,reroll:reroll,pause:showPause,quit:quitBattle,helpers:showHelpers,reach:function(){var o={d:Math.round(reachD())};G.units.forEach(function(u){if(u)o[u.type]=Math.round(rangeOf(u));});return o;},helperDebut:showHelperDebut,luckOk:function(){var f=luckDone;luckDone=null;$('ovLuck').classList.remove('on');if(f)f();},coach:function(){if(G&&G.coach)coachTap(HELP.x+HELP.w/2,HELP.y+HELP.h/2);},guide:showGuide,debut:showDebut,finish:finish,info:function(i){showUnitInfo(G.units[i]);},infoClose:closeUnitInfo,hint:function(){return hintFor(G.st);},draw:function(n){var t0=performance.now();for(var i=0;i<(n||1);i++)draw(t0+i*16);return (performance.now()-t0)/(n||1);},reset:function(){S=fresh();}};
+if(DEV)window.__T={ekakunin:function(){var o=[];for(var n=1;n<=STAGES.length;n++){var st=STAGES[n-1],tk=tekiOf(st);o.push({n:n,a:armyOf(n),bg:bgOf(st),src:tk.sho?[tk.sho]:tk.zei.map(function(z){return z.src;})});}return o;},shiroKau:shiroKau,hosei:function(n,m){HOSEI[n]=m;},hoseiMoto:function(n){return HOSEI[n]||1;},shuraHosei:function(n,m){SHURA_HOSEI[n]=m;},shuraHoseiOf:function(n){return SHURA_HOSEI[n]||1;},kyosa:function(f,sh,o,sd,hd){if(sd)Object.keys(sd).forEach(function(k){SODACHI[k]=sd[k];});if(hd!=null)HADOME_SAKI=hd;if(f)Object.keys(f).forEach(function(k){SHOU_BAI[k]=f[k];});if(sh)Object.keys(sh).forEach(function(k){SHURA_SHOU[k]=sh[k];});if(o)Object.keys(o).forEach(function(k){SHURA[k]=o[k];});},fenceY:function(){return FENCE_Y;},hoseiOf:hoseiOf,aratateOk:function(){if(G&&G.mode==='aratate')closeAratate(G.araNow);},tsutoUkeAll:tsutoUkeAll,emaki:emakiOpen,bugu:{init:buguInit,hiku:buguHiku,motsu:buguMotsu,can:buguCan,nokori:buguNokori,of:buguOf},emakiCheck:emakiCheck,emakiThen:emakiThen,buyKerai:buyKerai,KERAI_KAU:KERAI_KAU,kata:function(slot,k,n){var u=G.units[slot];if(!u)return;if(!u.kata)u.kata={};u.kata[k]=n;kimg(k);},unit:function(t,slot){G.units[slot]=makeUnit(t,slot);},pick:openPick,S:function(){return S;},G:function(){return G;},start:startBattle,update:update,choose:choosePick,place:placeAt,closeRoul:closeRoul,proceed:cheerNext,tutOk:tutOk,tutTap:tutSkillTap,skill:useSkill,helper:useHelper,item:useItem,buy:buyItem,reroll:reroll,pause:showPause,quit:quitBattle,helpers:showHelpers,reach:function(){var o={d:Math.round(reachD())};G.units.forEach(function(u){if(u)o[u.type]=Math.round(rangeOf(u));});return o;},helperDebut:showHelperDebut,luckOk:function(){var f=luckDone;luckDone=null;$('ovLuck').classList.remove('on');if(f)f();},coach:function(){if(G&&G.coach)coachTap(HELP.x+HELP.w/2,HELP.y+HELP.h/2);},guide:showGuide,debut:showDebut,finish:finish,info:function(i){showUnitInfo(G.units[i]);},infoClose:closeUnitInfo,hint:function(){return hintFor(G.st);},draw:function(n){var t0=performance.now();for(var i=0;i<(n||1);i++)draw(t0+i*16);return (performance.now()-t0)/(n||1);},reset:function(){S=fresh();}};
 /* 52章: 極上品の段。極上品の数(6枠のうち格2の数)→ 段(1〜2つ=1段、3〜4つ=2段、5〜6つ=3段)。
    GOKU_E は段の絵がある家来と何段まであるか。絵が増えたら足すだけ(絵は img/<名>_goku<段>.png。元の <名>.png と同じ足の位置) */
 var GOKU_E={tono:3,ashigaru:3,samurai:3,hime:3,ninja:3,sohei:3,yumi:3,teppo:3,kabuki:3,daiku:3,yamabushi:3,kiba:3,horoku:3,ozutsu:3,gunshi:3,kusarigama:3,nagae:3,takajo:3,kusushi:3};   /* 18人そろった(2026-12-04)。武者の絵=kiba(騎馬兵) */
