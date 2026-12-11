@@ -3925,13 +3925,15 @@ function wxIcons(tm,wx,has){
    経験は戦の終わりにまとめて入る。勝った戦に出ていた家来は、みな同じ土台(ふつう1・修羅2)。働きの上乗せは、その戦の一番の家来で土台の2割まで。
    負けた時は、みな土台の2割(続けて負けても増えない)。殿より3段以上低い家来は、土台が 1+0.25×(差−3) 倍(3倍まで)、殿の段は越えない。
    要る経験は段で増える(低い段は速く、高い段は遅く)。目安: 第10戦で殿 8〜10、第50戦で 28〜32、第100戦でふつうだけ 38〜42、修羅を挟むと 46〜50 */
-var SODACHI={kachi:1,shura:2,ue:.2,make:.2,oiSa:3,oiK:.25,oiMax:3};
+/* 修羅の勝ちの経験は 2→1.5(2026-12-11。勝つたびに修羅も遊ぶと、序盤で目安の段を大きく越えて育ちすぎていた) */
+var SODACHI={kachi:1,shura:1.5,ue:.2,make:.2,oiSa:3,oiK:.25,oiMax:3};
 /* 回り道の歯止め: 自分の段より低い戦を何度も回して育ちすぎないように、その戦の目安の段(ふつうだけで進む人の殿の段)より2段を越えて高いと、
    越えた1段ごとに土台を25%減らす(5分まで)。試走で、第5戦の修羅を30回回すと殿が第10戦で28になり、第35戦まで波が無くなったため */
 var MEYASU_LV=[[1,1],[10,9],[20,17],[30,23],[40,28],[50,32],[60,35],[70,38],[80,40],[90,41],[100,42]];
 function meyasuLv(n){for(var i=1;i<MEYASU_LV.length;i++){var a=MEYASU_LV[i-1],b=MEYASU_LV[i];if(n<=b[0])return a[1]+(b[1]-a[1])*(n-a[0])/(b[0]-a[0]);}return 42+(n-100)*.1;}
+var HADOME_SAKI=3;   /* いちばん新しく勝った戦とその1つ前で、歯止めを掛けずに許す段(目安より上)。2026-12-11 6→3: 勝つたびに修羅も遊ぶ人が、第10戦で殿 Lv16〜18(目安9)まで育ち、ふつうも修羅も攻め込まれなかったため */
 function mawariK(n,tl){   /* いちばん新しく勝った戦とその1つ前の戦(壁の手前で鍛える修羅)は、目安より6段上までは歯止めを掛けない(2026-12-11 ディレクションの決め)。同じ戦を何十回も回す人だけ止める */
-  var over=tl-meyasuLv(n)-(n>=(S.cleared||0)-1?6:2);return over<=0?1:Math.max(.05,1-.25*over);}
+  var over=tl-meyasuLv(n)-(n>=(S.cleared||0)-1?HADOME_SAKI:2);return over<=0?1:Math.max(.05,1-.25*over);}
 var NEED_PT=[[1,1.2],[10,1.2],[20,1.8],[30,2.4],[35,4.5],[40,7],[45,16],[50,32]];
 function need(l){if(l>=50)return 32*Math.pow(1.1,l-50);for(var i=1;i<NEED_PT.length;i++){var a=NEED_PT[i-1],b=NEED_PT[i];if(l<=b[0])return a[1]+(b[1]-a[1])*(l-a[0])/(b[0]-a[0]);}return 32;}
 /* Lv の伸び。Lv20 までは1つごとに攻撃1.15倍・体力1.12倍の掛け算(今のまま)。Lv20 から上は足し算で、1つごとに Lv20 の値の攻撃+4%・体力+3%(ユーザーの決定 2026-12-02)。
@@ -3958,16 +3960,25 @@ function makeUnit(type,slot){
    変わるのは敵の体力 SHURA.hp 倍・攻撃 SHURA.atk 倍だけ。神頼み(続けて負けた時の殿の体力増し)は付かず、負けても神頼みの数えに入れない。
    褒美: 勝つと小判がふつうの勝ち直しの SHURA.kb 倍。その戦で初めて修羅に勝つと、さらに初勝利の小判の半分(S.shuraKachi に戦の番号)。
    体験版(第10戦まで)でも、勝った戦の修羅は遊べる。初めて選べる時は、切り替えの「修羅」の字が朱にほのかに光る(S.shuraMita が付くまで) */
-var SHURA_OPEN=1,SHURA={hp:1.35,atk:1.25,kb:1.5,kazu:.75};   /* 2026-12-11 ディレクションの決め: 修羅は体力 1.5→1.35、敵の数 0.75 倍(強くなった手応えで押し切れる長さに) */
+var SHURA_OPEN=1,SHURA={hp:1.35,atk:1.25,kb:1.5,kazu:1,spd:1.15};   /* 2026-12-11 遊び直しの声「特に修羅はもっと全然厳しくていい」: 敵の数は減らさない(0.75→1)、足を1.15倍。体力・攻撃の章ごとの上げは SHURA_SHOU */
 /* 強さの波(2026-12-11 ディレクションの決め。ユーザーの声「次はなかなか勝てないから修羅をやって、強くなったらまたふつうを」)。
    5戦の章の中で 楽・ふつう・壁・なんとか・武将(大きい壁)。第1〜3戦は波なし。敵の体力と攻撃の両方に掛ける */
 var NAMI=[.85,.95,1.15,1,1.25];
 function namiOf(n){return n<=3?1:NAMI[(n-1)%5];}
 /* 戦ごとの合わせ(試走 tools/sim.js の AWASE で決めた倍。強さの波を掛けた上で、ふつうだけで進む人が 楽な戦は1回目でほぼ勝ち、壁は2回負けて神頼みで越える、に合わせる) */
-var HOSEI={4:1.03,5:0.76,6:0.77,7:0.8,8:0.76,9:0.86,10:0.8,11:0.85,12:0.82,13:0.95,14:0.9,15:1.01,16:0.89,17:0.99,18:1.29,19:1.03,20:1.21,21:0.85,22:1.14,23:1.35,24:0.99,25:1.18,26:0.87,27:1.18,28:1.23,29:1.04,30:1.06,31:0.85,32:1.14,33:1.27,34:1.07,35:0.99,36:0.71,37:1.09,38:1.37,39:0.93,40:1.0,41:0.4,42:0.57,43:0.86,44:0.55,45:0.62,46:0.36,47:0.44,48:0.67,49:0.43,50:0.56,51:0.31,52:0.35,53:0.55,54:0.33,55:0.45,56:0.27,57:0.33,58:0.54,59:0.28,60:0.38,61:0.23,62:0.29,63:0.53,64:0.25,65:0.39,66:0.22,67:0.24,68:0.51,69:0.25,70:0.46,71:0.24,72:0.23,73:0.49,74:0.23,75:0.47,76:0.24,77:0.25,78:0.46,79:0.2,80:0.37,81:0.22,82:0.25,83:0.44,84:0.21,85:0.29,86:0.23,87:0.25,88:0.45,89:0.28,90:0.29,91:0.23,92:0.24,93:0.39,94:0.28,95:0.31,96:0.22,97:0.24,98:0.34,99:0.24,100:0.34};
-/* 章ごとの上げ下げ(第41戦から先。ユーザーが遊び直した声で、章ごとに1つの数で強さを動かす)。鍵は章の番号(第41〜45戦が9、第46〜50戦が10 …)、値は敵の体力と攻撃に掛ける倍 */
-var SHOU_BAI={9:1,10:1,11:1,12:1,13:1,14:1,15:1,16:1,17:1,18:1,19:1,20:1};
-function hoseiOf(n){return (HOSEI[n]||1)*(n>40?(SHOU_BAI[Math.ceil(n/5)]||1):1);}
+var HOSEI={3:1.7,4:0.85,5:1.0,6:1.0,7:0.8,8:0.76,9:1.2,10:0.8,11:0.85,12:0.82,13:0.95,14:0.9,15:1.01,16:0.89,17:0.99,18:1.29,19:1.03,20:1.21,21:0.85,22:1.14,23:1.35,24:0.99,25:1.18,26:0.87,27:1.18,28:1.23,29:1.04,30:1.06,31:0.85,32:1.14,33:1.27,34:1.07,35:0.99,36:0.71,37:1.09,38:1.37,39:0.93,40:1.0,41:0.4,42:0.57,43:0.86,44:0.55,45:0.62,46:0.36,47:0.44,48:0.67,49:0.43,50:0.56,51:0.31,52:0.35,53:0.55,54:0.33,55:0.45,56:0.27,57:0.33,58:0.54,59:0.28,60:0.38,61:0.23,62:0.29,63:0.53,64:0.25,65:0.39,66:0.22,67:0.24,68:0.51,69:0.25,70:0.46,71:0.24,72:0.23,73:0.49,74:0.23,75:0.47,76:0.24,77:0.25,78:0.46,79:0.2,80:0.37,81:0.22,82:0.25,83:0.44,84:0.21,85:0.29,86:0.23,87:0.25,88:0.45,89:0.28,90:0.29,91:0.23,92:0.24,93:0.39,94:0.28,95:0.31,96:0.22,97:0.24,98:0.34,99:0.24,100:0.34};
+/* 章ごとの上げ下げ(ユーザーが遊び直した声で、章ごとに1つの数で強さを動かす)。鍵は章の番号(第1〜5戦が1、第6〜10戦が2 … 第41〜45戦が9)、値は敵の体力と攻撃に掛ける倍。表に無い章は1
+   SHOU_BAI はふつう(修羅にも掛かる)、SHURA_SHOU は修羅だけに上乗せ。第1戦のふつうは手ほどきの戦なので SHOU_BAI を掛けない
+   2026-12-11 遊び直しの声「6戦まで普通、修羅やってるけどちょっと簡単すぎてドキドキしない。敵が登場してすぐ死ぬ」 */
+var SHOU_BAI={1:1.5,2:1.5,9:1,10:1,11:1,12:1,13:1,14:1,15:1,16:1,17:1,18:1,19:1,20:1};
+var SHURA_SHOU={};
+/* 修羅の戦ごとの合わせ(試走 tools/sim.js の SAWASE で探し、SEME で測って手で直した倍)。勝つたびに修羅も勝つまで遊ぶ人(ユーザーの遊び方)で、1回目で勝てるのが第1〜6戦で3〜5割、第7〜9戦で7〜9割、殿まで攻め込まれる戦が多い位。2026-12-11 */
+var SHURA_HOSEI={1:1.8,2:1.7,3:2.4,4:1.9,5:1,6:1.05,7:1.15,8:1.05,9:1.1,10:1};
+function shouOf(n){return Math.ceil(n/5);}
+function hoseiOf(n){return (HOSEI[n]||1)*(n>1?(SHOU_BAI[shouOf(n)]||1):1);}
+function shuraM(n){return (SHURA_SHOU[shouOf(n)]||1)*(SHURA_HOSEI[n]||1);}
+function shuraHp(n){return +(SHURA.hp*shuraM(n)).toFixed(2);}
+function shuraAtk(n){return +(SHURA.atk*shuraM(n)).toFixed(2);}
 /* 序盤の修羅の小判は控えめ(ユーザーの決定 2026-12-09「序盤の小判は抑える」)。第 SHURA_JO.n 戦までは、勝ち直しの倍率を SHURA_JO.kb、初めての上乗せを SHURA_JO.hatsu 倍にする。第11戦からは今のまま */
 var SHURA_JO={n:10,kb:1.1,hatsu:.25};
 function shuraKbOf(n){return n<=SHURA_JO.n?SHURA_JO.kb:SHURA.kb;}
@@ -3981,7 +3992,7 @@ function shuraHatsuKb(n){return Math.round((12+n*3)/2*(n<=SHURA_JO.n?SHURA_JO.ha
    修羅で出る時だけ、押せない朱の印「修羅」と、敵の強さと小判の短い説明を出す。ふつうの時は何も出さない */
 function shuraShirushi(n){if(!shuraIku(n))return null;var w=el('div','shurak shura'),setu=el('div','setu');
   w.appendChild(el('span','shurain','修羅'));
-  var kb=shuraKbOf(n);setu.appendChild(el('span',null,'敵の体力'+SHURA.hp+'倍・攻撃'+SHURA.atk+'倍'));
+  var kb=shuraKbOf(n);setu.appendChild(el('span',null,'敵の体力'+shuraHp(n)+'倍・攻撃'+shuraAtk(n)+'倍'+(SHURA.spd>1?'・足が速い':'')));
   setu.appendChild(el('span',null,(kb>1?'勝てば小判'+kb+'倍':'勝てば小判はふつうの勝ち直しと同じ')+(shuraKachi(n)||!shuraHatsuKb(n)?'':'(初めては +'+shuraHatsuKb(n)+'枚)')));
   w.appendChild(setu);return w;}
 /* 出陣の札の左上に斜めに掛ける題字「武将来襲！」(2026-12-10 ユーザーの注文)。題字の絵(img/ui/daiji_raishu.png)が読めたら絵に、読めない間は字の札。
@@ -4018,7 +4029,7 @@ function startBattle(n,shura){oto('shutsujin');bgmKake(STAGES[n-1].boss?'busho':
   for(qi=0;qi<G.queue.length;qi++){var qt=G.queue[qi];
     if(qt==='gap'){wv++;continue;}if(qt==='fuse')continue;
     qt=qType(qt);th+=ET[qt].hp*(qt==='boss'?ET.boss.hm:(qt==='mid'?(1+(st.n-1)*.12):G.hpMul*waveMul(st.n,wv)/(st.kazu?st.kazu[0]:1)));}
-  G.hardH=hardHP(st.n)*namiOf(st.n)*hoseiOf(st.n)*(G.shura?SHURA.hp:1);G.hardA=hardATK(st.n)*namiOf(st.n)*hoseiOf(st.n)*(G.shura?SHURA.atk:1);G.totalHP=th*G.hardH;
+  G.hardH=hardHP(st.n)*namiOf(st.n)*hoseiOf(st.n)*(G.shura?shuraHp(st.n):1);G.hardA=hardATK(st.n)*namiOf(st.n)*hoseiOf(st.n)*(G.shura?shuraAtk(st.n):1);G.totalHP=th*G.hardH;
   if(S.helper==='ujiyasu'&&G.fence.max>0){G.fence.max*=UJI.saku;G.fence.hp=G.fence.max;}   /* 北条氏康: 柵の耐久 +30% */
   G.units[2]=makeUnit('tono',2);
   /* 新しく仲間にした家来は、次の戦に初めから置いておく(第4弾の注文7)。前の家来は殿の隣(左が先)、後ろの家来は後ろの左。第1戦で加わる足軽は対象外(S.hatsu を付けない)
@@ -5122,7 +5133,7 @@ function showBushoIntro(n){
      縦の並びに入れると、その高さの分だけ名前の塊が上へ押されて顔に掛かったので、どちらも並びの外に置く:
      印は上の段の「第○戦」の隣に小さく、説明は出陣のすぐ上の空き(ふつうの時にも空いている帯)に1行だけ。背の低い画面では説明を出さない */
   if(shuraIku(n)){ik.appendChild(el('span','bsr','修羅'));var kb=shuraKbOf(n);
-    sh.appendChild(el('div','bsrsetu','敵の体力'+SHURA.hp+'倍・攻撃'+SHURA.atk+'倍 / 小判'+(kb>1?kb+'倍':'ふつうの勝ち直しと同じ')));}
+    sh.appendChild(el('div','bsrsetu','敵の体力'+shuraHp(n)+'倍・攻撃'+shuraAtk(n)+'倍 / 小判'+(kb>1?kb+'倍':'ふつうの勝ち直しと同じ')));}
   var gb=btn('go','',function(){startBattle(n,shuraIku(n));});gb.appendChild(moji('w_shutsujin','出陣'));sh.appendChild(gb);o.appendChild(sh);
   ov.classList.add('on');
   bushoOki(o,id);   /* 46章 */
@@ -5321,7 +5332,8 @@ function spawn(type,x,y){
          t:.5,stun:0,slowT:0,flash:0,atkT:0,hitT:0,callT:0,mv:false,flip:G.enemies.length%2===1,r:b.r,poison:0,pdps:0,psrc:null,wm:wmE(type,G.st.tm,G.st.wx),sumT:5};
   if(otori)e.otori=true;
   if(KATACHI.koe&&G.st.n>=KATACHI.from&&(side!=null||type==='shinobi'||(KATACHI.kiba&&type==='kiba')))e.koe=1;   /* 柵を越える兵 */
-  if(kzA!==1||(G.st.hs&&!big)){var wk={};for(var wq in e.wm)wk[wq]=e.wm[wq];wk.atk=(wk.atk||1)*kzA;if(G.st.hs&&!big)wk.spd=(wk.spd||1)*G.st.hs;e.wm=wk;}   /* hs: その戦の兵の足の速さの倍(第51戦から先。体力を下げて短くした分、速く攻め寄せる) */
+  var shSp=G.shura&&SHURA.spd!==1;
+  if(kzA!==1||(G.st.hs&&!big)||shSp){var wk={};for(var wq in e.wm)wk[wq]=e.wm[wq];wk.atk=(wk.atk||1)*kzA;if(G.st.hs&&!big)wk.spd=(wk.spd||1)*G.st.hs;if(shSp)wk.spd=(wk.spd||1)*SHURA.spd;e.wm=wk;}   /* 修羅は兵の足も速い(武将・中ボスも) */   /* hs: その戦の兵の足の速さの倍(第51戦から先。体力を下げて短くした分、速く攻め寄せる) */
   G.enemies.push(e);
   if(type==='mid')shirase('shutsugen',G.st.mid,'が現れた',[e]);
   if(type==='boss'){G.banner=null;oto('bushoRaishu');loadButai(b.img||'yoshimoto');G.bossIn={t:2.4,b:b,e:e,stamp:0};G.bossAlive=true;}   /* 武将は特別な場面で出る(中ボスは知らせの帯のまま) */
@@ -8107,7 +8119,7 @@ function loop(ts){
   draw();window.requestAnimationFrame(loop);
 }
 if(IRO_TEST&&/[?&]iro=mihon/.test(window.location.search))setTimeout(iroMihon,500);   /* 色替えの見本を開いて見せる(試し) */
-if(DEV)window.__T={shiroKau:shiroKau,hosei:function(n,m){HOSEI[n]=m;},hoseiOf:hoseiOf,aratateOk:function(){if(G&&G.mode==='aratate')closeAratate(G.araNow);},tsutoUkeAll:tsutoUkeAll,emaki:emakiOpen,bugu:{init:buguInit,hiku:buguHiku,motsu:buguMotsu,can:buguCan,nokori:buguNokori,of:buguOf},emakiCheck:emakiCheck,emakiThen:emakiThen,buyKerai:buyKerai,KERAI_KAU:KERAI_KAU,kata:function(slot,k,n){var u=G.units[slot];if(!u)return;if(!u.kata)u.kata={};u.kata[k]=n;kimg(k);},unit:function(t,slot){G.units[slot]=makeUnit(t,slot);},pick:openPick,S:function(){return S;},G:function(){return G;},start:startBattle,update:update,choose:choosePick,place:placeAt,closeRoul:closeRoul,proceed:cheerNext,tutOk:tutOk,tutTap:tutSkillTap,skill:useSkill,helper:useHelper,item:useItem,buy:buyItem,reroll:reroll,pause:showPause,quit:quitBattle,helpers:showHelpers,reach:function(){var o={d:Math.round(reachD())};G.units.forEach(function(u){if(u)o[u.type]=Math.round(rangeOf(u));});return o;},helperDebut:showHelperDebut,luckOk:function(){var f=luckDone;luckDone=null;$('ovLuck').classList.remove('on');if(f)f();},coach:function(){if(G&&G.coach)coachTap(HELP.x+HELP.w/2,HELP.y+HELP.h/2);},guide:showGuide,debut:showDebut,finish:finish,info:function(i){showUnitInfo(G.units[i]);},infoClose:closeUnitInfo,hint:function(){return hintFor(G.st);},draw:function(n){var t0=performance.now();for(var i=0;i<(n||1);i++)draw(t0+i*16);return (performance.now()-t0)/(n||1);},reset:function(){S=fresh();}};
+if(DEV)window.__T={shiroKau:shiroKau,hosei:function(n,m){HOSEI[n]=m;},hoseiMoto:function(n){return HOSEI[n]||1;},shuraHosei:function(n,m){SHURA_HOSEI[n]=m;},shuraHoseiOf:function(n){return SHURA_HOSEI[n]||1;},kyosa:function(f,sh,o,sd,hd){if(sd)Object.keys(sd).forEach(function(k){SODACHI[k]=sd[k];});if(hd!=null)HADOME_SAKI=hd;if(f)Object.keys(f).forEach(function(k){SHOU_BAI[k]=f[k];});if(sh)Object.keys(sh).forEach(function(k){SHURA_SHOU[k]=sh[k];});if(o)Object.keys(o).forEach(function(k){SHURA[k]=o[k];});},fenceY:function(){return FENCE_Y;},hoseiOf:hoseiOf,aratateOk:function(){if(G&&G.mode==='aratate')closeAratate(G.araNow);},tsutoUkeAll:tsutoUkeAll,emaki:emakiOpen,bugu:{init:buguInit,hiku:buguHiku,motsu:buguMotsu,can:buguCan,nokori:buguNokori,of:buguOf},emakiCheck:emakiCheck,emakiThen:emakiThen,buyKerai:buyKerai,KERAI_KAU:KERAI_KAU,kata:function(slot,k,n){var u=G.units[slot];if(!u)return;if(!u.kata)u.kata={};u.kata[k]=n;kimg(k);},unit:function(t,slot){G.units[slot]=makeUnit(t,slot);},pick:openPick,S:function(){return S;},G:function(){return G;},start:startBattle,update:update,choose:choosePick,place:placeAt,closeRoul:closeRoul,proceed:cheerNext,tutOk:tutOk,tutTap:tutSkillTap,skill:useSkill,helper:useHelper,item:useItem,buy:buyItem,reroll:reroll,pause:showPause,quit:quitBattle,helpers:showHelpers,reach:function(){var o={d:Math.round(reachD())};G.units.forEach(function(u){if(u)o[u.type]=Math.round(rangeOf(u));});return o;},helperDebut:showHelperDebut,luckOk:function(){var f=luckDone;luckDone=null;$('ovLuck').classList.remove('on');if(f)f();},coach:function(){if(G&&G.coach)coachTap(HELP.x+HELP.w/2,HELP.y+HELP.h/2);},guide:showGuide,debut:showDebut,finish:finish,info:function(i){showUnitInfo(G.units[i]);},infoClose:closeUnitInfo,hint:function(){return hintFor(G.st);},draw:function(n){var t0=performance.now();for(var i=0;i<(n||1);i++)draw(t0+i*16);return (performance.now()-t0)/(n||1);},reset:function(){S=fresh();}};
 /* 52章: 極上品の段。極上品の数(6枠のうち格2の数)→ 段(1〜2つ=1段、3〜4つ=2段、5〜6つ=3段)。
    GOKU_E は段の絵がある家来と何段まであるか。絵が増えたら足すだけ(絵は img/<名>_goku<段>.png。元の <名>.png と同じ足の位置) */
 var GOKU_E={tono:3,ashigaru:3,samurai:3,hime:3,ninja:3,sohei:3,yumi:3,teppo:3,kabuki:3,daiku:3,yamabushi:3,kiba:3,horoku:3,ozutsu:3,gunshi:3,kusarigama:3,nagae:3,takajo:3,kusushi:3};   /* 18人そろった(2026-12-04)。武者の絵=kiba(騎馬兵) */
