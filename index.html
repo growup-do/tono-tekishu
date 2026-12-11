@@ -3974,9 +3974,9 @@ var SHOU_BAI={1:1.5,2:1.5,9:1,10:1,11:1,12:1,13:1,14:1,15:1,16:1,17:1,18:1,19:1,
 var SHURA_SHOU={};
 /* 修羅の戦ごとの合わせ(試走 tools/sim.js の SAWASE で探し、SEME で測って手で直した倍)。勝つたびに修羅も勝つまで遊ぶ人(ユーザーの遊び方)で、1回目で勝てるのが第1〜6戦で3〜5割、第7〜9戦で7〜9割、殿まで攻め込まれる戦が多い位。2026-12-11 */
 var SHURA_HOSEI={1:1.8,2:1.7,3:2.4,4:1.9,5:1,6:1.05,7:1.15,8:1.05,9:1.1,10:1};
-function shouOf(n){return Math.ceil(n/5);}
-function hoseiOf(n){return (HOSEI[n]||1)*(n>1?(SHOU_BAI[shouOf(n)]||1):1);}
-function shuraM(n){return (SHURA_SHOU[shouOf(n)]||1)*(SHURA_HOSEI[n]||1);}
+function shouBan(n){return Math.ceil(n/5);}   /* 章の番号(1〜20)。章の中身(軍・背景)を返す shouOf とは別(2026-12-11 同じ名前で上書きして、軍の絵と背景を壊していた誤りの直し) */
+function hoseiOf(n){return (HOSEI[n]||1)*(n>1?(SHOU_BAI[shouBan(n)]||1):1);}
+function shuraM(n){return (SHURA_SHOU[shouBan(n)]||1)*(SHURA_HOSEI[n]||1);}
 function shuraHp(n){return +(SHURA.hp*shuraM(n)).toFixed(2);}
 function shuraAtk(n){return +(SHURA.atk*shuraM(n)).toFixed(2);}
 /* 序盤の修羅の小判は控えめ(ユーザーの決定 2026-12-09「序盤の小判は抑える」)。第 SHURA_JO.n 戦までは、勝ち直しの倍率を SHURA_JO.kb、初めての上乗せを SHURA_JO.hatsu 倍にする。第11戦からは今のまま */
