@@ -2144,7 +2144,7 @@ function otoHajime(){
   if(c){if(c.state!=='running'&&!document.hidden&&c.resume)c.resume();return;}
   var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
   try{c=OTO.ctx=new AC();}catch(er){OTO.ctx=null;return;}
-  OTO.shu=c.createGain();OTO.shu.gain.value=(typeof S!=='undefined'&&S&&S.mute)?0:1;
+  OTO.shu=c.createGain();OTO.shu.gain.value=otoKesu()?0:1;
   var cp=c.createDynamicsCompressor();cp.threshold.value=-16;cp.knee.value=10;cp.ratio.value=8;cp.attack.value=.003;cp.release.value=.2;
   OTO.shu.connect(cp);cp.connect(c.destination);
   OTO.se=c.createGain();OTO.se.gain.value=.8;OTO.se.connect(OTO.shu);
@@ -2153,12 +2153,14 @@ function otoHajime(){
   try{var s0=c.createBufferSource();s0.buffer=c.createBuffer(1,1,22050);s0.connect(c.destination);s0.start(0);}catch(er){}   /* iPhone の鍵開け(無音を1つ鳴らす) */
   if(c.state!=='running'&&c.resume)c.resume();
   Object.keys(OTO.raw).forEach(function(n){if(OTO.raw[n])otoNaosu(n);});   /* 先に読んでおいた音のファイルを、音の形に直す */
-  if(BGMS.k&&!BGMS.id&&!BGMS.src)bgmKake(BGMS.k,true);   /* 音の箱ができる前に決めていた曲をかける */
+  if(BGMS.k&&!BGMS.id&&!BGMS.src)bgmKake(BGMS.k,true);   /* 音の箱ができる前に決めていた曲をかける(読んであれば直してかける) */
 }
 ['touchend','click','keydown'].forEach(function(t){document.addEventListener(t,otoHajime,true);});
 document.addEventListener('visibilitychange',function(){if(document.hidden&&OTO.ctx&&OTO.ctx.state==='running'&&OTO.ctx.suspend)OTO.ctx.suspend();});
-function otoMute(){if(OTO.shu)OTO.shu.gain.setTargetAtTime(S.mute?0:1,OTO.ctx.currentTime,.02);}
-function otoOk(){return !!(OTO.ctx&&OTO.ctx.state==='running'&&!(S&&S.mute));}
+/* 音を消しているか。音の一覧(?oto=1)を開いている間は、保存の音なし(S.mute)に関わらず鳴らす(S.mute は書き換えない) */
+function otoKesu(){return !OTO.ichiran&&typeof S!=='undefined'&&!!S&&!!S.mute;}
+function otoMute(){if(OTO.shu)OTO.shu.gain.setTargetAtTime(otoKesu()?0:1,OTO.ctx.currentTime,.02);}
+function otoOk(){return !!(OTO.ctx&&OTO.ctx.state==='running'&&!otoKesu());}
 /* 技や来襲の音が鳴る間は、BGM を少し下げる */
 function otoSage(sec){if(!OTO.bgm)return;var t=OTO.ctx.currentTime,g=OTO.bgm.gain;g.cancelScheduledValues(t);g.setTargetAtTime(OTO.BGM_V*.4,t,.05);g.setTargetAtTime(OTO.BGM_V,t+sec,.3);}
 /* 部品: 音の高さ(f)の音と、ざらざらの音 */
@@ -2272,27 +2274,79 @@ function bgmTick(){var c=OTO.ctx;if(!c||!BGMS.k)return;var b=BGM[BGMS.k],kt=BGM[
 /* k: 曲の名(null で止める)。同じ曲がかかっていれば何もしない(force で頭から) */
 function bgmKake(k,force,gousei){if(BGMS.k===k&&!force&&(BGMS.id||BGMS.src||!OTO.ctx))return;BGMS.k=k||null;
   if(BGMS.id){clearInterval(BGMS.id);BGMS.id=null;}
-  if(BGMS.src){try{BGMS.src.stop();}catch(er){}BGMS.src=null;}
-  if(!BGMS.k||!OTO.ctx)return;
-  var fn=bgmFileMei(BGMS.k),fb=OTO.buf[fn];if(fb){var lp=OTO.loop[fn]||{s:0,e:fb.duration},sr=OTO.ctx.createBufferSource();sr.buffer=fb;sr.loop=true;sr.loopStart=lp.s;sr.loopEnd=lp.e;sr.connect(OTO.bgm);sr.start(OTO.ctx.currentTime+.05,lp.s);BGMS.src=sr;return;}   /* ファイルの曲(くり返し) */
-  if(!gousei)return;   /* 合成の曲は試し聞き(?oto=1)だけで鳴らす。ゲームの中では、oto/ にファイルがある曲だけ(2026-12-11 ユーザーの声「ずっと音がリピートで再生されててうるさい」) */BGMS.step=0;BGMS.next=OTO.ctx.currentTime+.08;BGMS.id=setInterval(bgmTick,90);bgmTick();}
+  bgmTomeru();
+  var fn=BGMS.k?bgmFileMei(BGMS.k):null;bgmTebanasu(fn);   /* 今の場面の曲のほかは、音の形を手放す(iPhone で重くならないように) */
+  if(!BGMS.k)return;
+  if(fn&&!OTO.buf[fn]){bgmYomu(fn);if(!gousei)return;}   /* まだ読んでいない曲は、ここで初めて読む。読み終わった時に、まだこの場面ならかける */
+  if(!OTO.ctx)return;
+  if(fn&&OTO.buf[fn]){bgmNagasu(fn,OTO.buf[fn]);return;}   /* ファイルの曲(くり返し) */
+  if(!gousei)return;   /* 合成の曲は試し聞き(?oto=1)だけで鳴らす。ゲームの中では、oto/ にファイルがある曲だけ(2026-12-11 ユーザーの声「ずっと音がリピートで再生されててうるさい」) */
+  if(!BGM[BGMS.k])return;BGMS.step=0;BGMS.next=OTO.ctx.currentTime+.08;BGMS.id=setInterval(bgmTick,90);bgmTick();}
+/* ================= BGM のファイル(2026-12-17 9曲。曲は1つずつ読む) =================
+   2分の曲は音の形に直すと1曲 40MB ほどになるので、9曲を持ち続けると iPhone の Safari が落ちるおそれがある。
+   そこで BGM は「今の場面の1曲」だけを、場面に入った時に読んで音の形に直し、別の曲に替わったら前の曲を手放す。
+   読んだファイルそのもの(縮めた形、1曲 2〜3MB)は OTO.bgmRaw に残し、同じ曲に戻った時は通信せずに直す。最初の画面で先読みはしない。
+   <audio> で流す形は取らない: Safari では m4a のくり返しに切れ目が入りやすく、消音スイッチの効き方も効果音(音の箱)と別になるため。
+   読み終わる前に場面が替わったら、読み終わった曲は鳴らさずに手放す(bgmNaosu の中で、今の場面の曲かを見る)。
+   音なしの間は読まない(音を出すに切り替えた時に読む) */
+OTO.bgmRaw={};OTO.bgmYomi={};
+function bgmYomu(fn){if(OTO.buf[fn]||OTO.bgmYomi[fn]||OTO_ARU.indexOf(fn)<0)return;
+  if(OTO.bgmRaw[fn]){bgmNaosu(fn);return;}
+  if(OTO_MACHI||otoKesu()||(typeof bootTitle!=='undefined'&&bootTitle))return;   /* 起動の画面で音のあり・なしを選ぶまで(起動の画面を組む前の showHome の分も)と、音なしの間は読まない */
+  if(typeof fetch!=='function'||typeof location==='undefined')return;
+  OTO.bgmYomi[fn]='yomi';OTO.kind[fn]='yomi';
+  fetch('oto/'+fn+OTO_EXT+'?v='+(OTO_HAN[fn]||1)).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();}).then(function(ab){OTO.bgmYomi[fn]=null;OTO.bgmRaw[fn]=ab;bgmNaosu(fn);},function(){OTO.bgmYomi[fn]=null;OTO.kind[fn]='shippai';});}   /* 読めない時は「失敗」(一覧に出す) */
+function bgmNaosu(fn){var c=OTO.ctx,ab=OTO.bgmRaw[fn];if(!c||!ab||OTO.buf[fn]||OTO.bgmYomi[fn])return;
+  if(!BGMS.k||bgmFileMei(BGMS.k)!==fn)return;   /* もう別の場面。直さない */
+  OTO.bgmYomi[fn]='naoshi';
+  var ok=function(b){OTO.bgmYomi[fn]=null;OTO.kind[fn]='file';
+        if(!BGMS.k||bgmFileMei(BGMS.k)!==fn)return;   /* 直している間に場面が替わった。鳴らさず手放す */
+        OTO.buf[fn]=b;var kr=OTO_BGM_KURI[fn];if(kr&&kr[1]<=b.duration+.01)OTO.loop[fn]={s:kr[0],e:Math.min(kr[1],b.duration),atama:0};else otoLoopMiru(fn,b);bgmKake(BGMS.k,true);},
+      ng=function(){OTO.bgmYomi[fn]=null;OTO.kind[fn]='shippai';};   /* 音の形に直せない時も「失敗」 */
+  try{var p=c.decodeAudioData(ab.slice(0),ok,ng);if(p&&p.catch)p.catch(ng);}catch(er){ng();}}   /* slice: 直すと元の入れ物が空になるので、写しを渡す */
+function bgmTebanasu(keep){Object.keys(OTO.buf).forEach(function(n){if(n.indexOf('bgm_')===0&&n!==keep&&OTO.buf[n]){OTO.buf[n]=null;}});}
+/* 曲の終わりと頭を重ねる秒(曲ごと)。0・無しは、頭と終わりの無音を除いた間をそのままくり返す。曲が届いて、切れ目が目立つ時にだけ入れる */
+var OTO_KASANE={};
+/* くり返しの2点(秒。2026-12-17 ディレクションが曲ごとに測った値)。表にある曲は頭(0秒)から鳴らし、e まで来たら s へ戻る。
+   e の手前60ミリ秒で s の手前の音へ移す加工が曲に入っているので、重ね(OTO_KASANE)は要らない。表に無い曲は、頭と終わりの無音を測って除いた間をくり返す(otoLoopMiru) */
+var OTO_BGM_KURI={bgm_shiro:[9.5927,94.9595],bgm_ikusa:[8.0827,77.3335],bgm_taigun:[16.8727,95.9464],bgm_bushou:[29.8527,96.7089],bgm_ikusa2:[30.8627,104.0683],bgm_shura:[17.6327,108.8399],bgm_nobunaga:[7.7827,78.3767],bgm_tenka:[15.7227,92.6663],bgm_sekai:[26.6427,105.0086]};
+function bgmTomeru(){var a=BGMS.srcs||[];if(BGMS.src&&a.indexOf(BGMS.src)<0)a.push(BGMS.src);a.forEach(function(x){try{x.stop();}catch(er){}});BGMS.src=null;BGMS.srcs=null;if(BGMS.kid){clearInterval(BGMS.kid);BGMS.kid=null;}}
+function bgmNagasu(fn,b){var c=OTO.ctx,lp=OTO.loop[fn]||{s:0,e:b.duration},len=lp.e-lp.s,ov=Math.min(OTO_KASANE[fn]||0,len/3),t0=c.currentTime+.05;
+  var off=lp.atama!=null?lp.atama:lp.s;   /* 表の曲は前奏から(0秒)。無音を測った曲は、頭の無音を飛ばす */
+  if(BGMS.tsunagi===fn){off=Math.max(lp.s,lp.e-5);ov=0;}BGMS.tsunagi=null;   /* 一覧の「つなぎ目」: e の5秒前から鳴らす */
+  if(!(ov>0)){var sr=c.createBufferSource();sr.buffer=b;sr.loop=true;sr.loopStart=lp.s;sr.loopEnd=lp.e;sr.connect(OTO.bgm);sr.start(t0,off);BGMS.src=sr;BGMS.srcs=[sr];return;}
+  var tama=function(t,hajime){var s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.connect(g);g.connect(OTO.bgm);
+    if(!hajime){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+ov);}
+    g.gain.setValueAtTime(1,t+len-ov);g.gain.linearRampToValueAtTime(0,t+len);s.start(t,lp.s);s.stop(t+len+.05);s.onended=function(){try{g.disconnect();}catch(er){}};return s;};
+  var nt=t0;BGMS.srcs=[tama(t0,true)];BGMS.src=BGMS.srcs[0];
+  BGMS.kid=setInterval(function(){var t=nt+len-ov;if(t-c.currentTime<3){nt=t;BGMS.srcs.push(tama(t,false));if(BGMS.srcs.length>3)BGMS.srcs.shift();}},500);}
+/* 場面の曲を決める(上から順に当てはめる)。ファイルが無い曲は OTO_BGM_KAWARI の曲で代わりにする */
+function bgmBasho(n,shura){var st=STAGES[n-1];
+  if(n===100)return 'nobunaga';
+  if(st&&st.boss)return 'busho';
+  if(sokaiOf(n))return 'sokai';
+  if(n>100&&!shura)return 'sekai';
+  if(shura)return 'shura';
+  return n>=51?'ikusa2':'ikusa';}
 /* ================= 音のファイルの受け皿(2026-12-11 ユーザーの声「どれも音が軽くてイマイチだな」) =================
    置き場は oto/。名前は 効果音 se_<SE の名>.m4a、BGM は bgm_<名>.m4a(OTO_BGM_F)。ファイルがあればそれを鳴らし、無い間・読み込み中は合成の音を鳴らす。
    形式は m4a(AAC)。iPhone の Safari が必ず読める形で、同じ音なら mp3 より軽い。
-   読む順: 戦の音 → 戦の曲 → 画面の音 → 城の曲(OTO_JUN)。同時に2つずつ。読んだ物は音の箱ができてから(最初のタップの後)音の形に直して持つ。
+   読む順: 戦の音 → 画面の音(OTO_JUN)。曲は先読みせず、場面に入った時に1曲だけ読む(下の BGM のファイル)。同時に2つずつ。読んだ物は音の箱ができてから(最初のタップの後)音の形に直して持つ。
    BGM の切れ目: 音の頭と終わりの無音を測って、そこを除いた間をくり返す(mp3・m4a の頭に入るわずかな無音で途切れないように) */
-var OTO_BGM_F={shiro:'bgm_shiro',ikusa:'bgm_ikusa',busho:'bgm_bushou',sokai:'bgm_taigun'};   /* bgm_taigun が無ければ、爽快な戦は bgm_ikusa をそのままの速さで(速めると音が高くなるため) */
+var OTO_BGM_F={shiro:'bgm_shiro',ikusa:'bgm_ikusa',ikusa2:'bgm_ikusa2',shura:'bgm_shura',sekai:'bgm_sekai',busho:'bgm_bushou',nobunaga:'bgm_nobunaga',sokai:'bgm_taigun',tenka:'bgm_tenka'};
+/* ファイルが無い時の代わり(順にたどる)。爽快な戦は bgm_ikusa をそのままの速さで(速めると音が高くなるため) */
+var OTO_BGM_KAWARI={ikusa2:'ikusa',shura:'ikusa',sekai:'ikusa',sokai:'ikusa',nobunaga:'busho',tenka:'shiro'};
 var OTO_EXT='.m4a';
 /* oto/ に置いてある音の名前の表。ここにある物だけを読む(無いファイルを探しに行かない)。素材を置く時は、この表に名前を足す(例 'se_kiri','bgm_ikusa') */
 /* 音の版の印。同じ名前のファイルを置き換えたら、ここでその名の数を1つ上げる(読む時の URL に ?v=数 が付き、ブラウザに残った古い音を読まない)。表に無い名は 1 */
 var OTO_HAN={se_teppo:3};
-var OTO_ARU=['se_botan','se_modoru','se_dame','se_kura','se_hanko','se_danUp','se_shutsujin','se_nami','se_bushoRaishu','se_taigunRaishu','se_kachi','se_make','se_kiri','se_tsuki','se_ya','se_teppo','se_oozutsu','se_horoku','se_shuriken','se_kusari','se_waza','se_wazaDai','se_ougi','se_kaifuku','se_shibire','se_fudaDeru','se_fudaErabu','se_tekiTaore','se_bossTaore','se_sakuKezuru','se_sakuKowa','se_sakuDan','se_hajiki','se_tonoItade','se_keraiTaore','se_keraiOkiru','se_dogu_herb','se_dogu_bomb','se_dogu_trap','se_dogu_taiko','se_dogu_noroshi','se_dogu_hyakusho','se_dogu_revive'];
+var OTO_ARU=['bgm_shiro','bgm_ikusa','bgm_ikusa2','bgm_shura','bgm_sekai','bgm_bushou','bgm_nobunaga','bgm_taigun','bgm_tenka','se_botan','se_modoru','se_dame','se_kura','se_hanko','se_danUp','se_shutsujin','se_nami','se_bushoRaishu','se_taigunRaishu','se_kachi','se_make','se_kiri','se_tsuki','se_ya','se_teppo','se_oozutsu','se_horoku','se_shuriken','se_kusari','se_waza','se_wazaDai','se_ougi','se_kaifuku','se_shibire','se_fudaDeru','se_fudaErabu','se_tekiTaore','se_bossTaore','se_sakuKezuru','se_sakuKowa','se_sakuDan','se_hajiki','se_tonoItade','se_keraiTaore','se_keraiOkiru','se_dogu_herb','se_dogu_bomb','se_dogu_trap','se_dogu_taiko','se_dogu_noroshi','se_dogu_hyakusho','se_dogu_revive'];
 OTO.raw={};OTO.buf={};OTO.kind={};OTO.loop={};
 var OTO_JUN=(function(){var sen=['tekiTaore','kiri','tsuki','ya','teppo','oozutsu','horoku','shuriken','kusari','nami','shutsujin','waza','wazaDai','fudaDeru','fudaErabu','sakuKezuru','sakuKowa','sakuDan','hajiki','tonoItade','keraiTaore','keraiOkiru','bushoRaishu','taigunRaishu','bossTaore','ougi','kaifuku','shibire','kachi','make'];
-  var a=sen.map(function(k){return 'se_'+k;}).concat(['bgm_ikusa','bgm_bushou','bgm_taigun']);
-  Object.keys(SE).forEach(function(k){if(a.indexOf('se_'+k)<0)a.push('se_'+k);});a.push('bgm_shiro');return a;})();
+  var a=sen.map(function(k){return 'se_'+k;});   /* 曲(bgm_)は先読みしない。場面に入った時に1曲だけ読む(bgmYomu) */
+  Object.keys(SE).forEach(function(k){if(a.indexOf('se_'+k)<0)a.push('se_'+k);});return a;})();
 function otoNaosu(n){var c=OTO.ctx,ab=OTO.raw[n];if(!c||!ab)return;OTO.raw[n]=null;
-  var ok=function(b){OTO.buf[n]=b;OTO.kind[n]='file';if(n.indexOf('bgm_')===0){otoLoopMiru(n,b);if(BGMS.k&&bgmFileMei(BGMS.k)===n)bgmKake(BGMS.k,true);}},
+  var ok=function(b){OTO.buf[n]=b;OTO.kind[n]='file';},
       ng=function(){OTO.kind[n]='gousei';};
   try{var p=c.decodeAudioData(ab,ok,ng);if(p&&p.catch)p.catch(ng);}catch(er){ng();}}
 function otoLoopMiru(n,b){var d=b.getChannelData(0),sr=b.sampleRate,i=0,j=d.length-1,th=.002;
@@ -2313,7 +2367,7 @@ function otoFile(n,t){var b=OTO.buf[n];if(!b)return 0;var c=OTO.ctx,k=n.slice(3)
   s.buffer=b;g.gain.setValueAtTime(v,t);s.connect(g);g.connect(OTO.se);s.start(t);
   if(L&&L<d){g.gain.setValueAtTime(v,t+L-.06);g.gain.linearRampToValueAtTime(0,t+L);s.stop(t+L+.02);d=L;}
   s.onended=function(){try{g.disconnect();}catch(er){}};return d;}
-function bgmFileMei(k){var f=OTO_BGM_F[k];if(k==='sokai'&&!OTO.buf[f])f=OTO_BGM_F.ikusa;return f;}
+function bgmFileMei(k){var k0=k;for(var i=0;i<5&&k;i++){var f=OTO_BGM_F[k];if(f&&OTO_ARU.indexOf(f)>=0)return f;k=OTO_BGM_KAWARI[k];}return OTO_BGM_F[k0]||null;}
 /* 家来ごとのふだんの攻めの音(2026-12-11 うるさいとの声で、攻めの音は0.2秒、敵が倒れる音は0.15秒の内に重ねない) */
 var OTO_KOU={tono:'kiri',samurai:'kiri',kabuki:'kiri',sohei:'tsuki',ashigaru:'tsuki',nagae:'tsuki',kiba:'tsuki',yumi:'ya',takajo:'ya',teppo:'teppo',ozutsu:'oozutsu',horoku:'horoku',ninja:'shuriken',kusarigama:'kusari'};
 /* 技の音: まとめて倒す大技はこちら。姫は鈴、薬師は痺れ薬 */
@@ -2324,15 +2378,38 @@ document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&
   var tx=(b.textContent||'')+(b.getAttribute('aria-label')||'');oto(/戻る|閉じる|やめる/.test(tx)||b.classList.contains('tojiru')?'modoru':'botan');},true);
 document.addEventListener('pointerdown',function(e){var b=e.target&&e.target.closest&&e.target.closest('button');if(b&&(b.disabled||b.classList.contains('dame'))){otoHajime();oto('dame');}},true);
 /* 音の一覧の画面(DEV の時だけ、アドレスに ?oto=1)。1つずつ押して聞ける。閉じるのは「閉じる」のボタンだけ */
-function otoShirushi(n){var x=OTO.kind[n];return x==='file'?' [ファイル]':(x==='yomi'?(OTO.ctx?' [読み中]':' [タップ待ち]'):' [合成]');}
+function otoShirushi(n){var x=OTO.kind[n];if(x==='shippai')return ' [失敗]';if(!x&&n&&n.indexOf('bgm_')===0&&OTO_ARU.indexOf(n)>=0)return OTO.buf[n]===null?' [手放した。押すと直す]':' [押すと読む]';return x==='file'?' [ファイル]':(x==='yomi'?(OTO.ctx?' [読み中]':' [タップ待ち]'):' [合成]');}
 function otoIchiran(){var o=document.getElementById('otoIchiran');if(o)o.remove();o=el('div','otoichi');o.id='otoIchiran';
-  var p=el('div','otoban');p.appendChild(el('h2',null,'音の一覧(試し)'));p.appendChild(el('p','sub','押すと鳴る。初めの1回は音を始めるため、もう一度押す事がある。[ファイル] は oto/ の音、[合成] はコードで作った音'));var ko=el('button','otob','印を新しくする');ko.addEventListener('click',function(ev){ev.stopPropagation();otoIchiran();});p.appendChild(ko);
+  /* 開いている間は、起動の画面を隠して音の箱を開けるようにし、音なしの保存でも鳴らす。開いた時の城の曲は止め、押した物だけを鳴らす(2026-12-17 ユーザーの声: 一覧のどれを押しても鳴らない) */
+  if(!OTO.ichiran){OTO.ichiranMachi=OTO_MACHI;OTO_MACHI=false;OTO.ichiran=true;var kd=document.querySelector('.kido');if(kd)kd.style.display='none';}
+  bgmKake(null);otoMute();
+  var p=el('div','otoban');p.appendChild(el('h2',null,'音の一覧(試し)'));p.appendChild(el('p','sub','押すと鳴る。[ファイル] は oto/ の音、[合成] はコードで作った音。曲は押してから読むので、鳴り出すまで少し間があく'));
+  var jo=el('p','sub','');jo.style.fontWeight='bold';p.appendChild(jo);
+  var ko=el('button','otob','印を新しくする');ko.addEventListener('click',function(ev){ev.stopPropagation();otoIchiran();});p.appendChild(ko);
+  var kyokuBt=[],seBt=[];   /* 効果音のボタンの印も、音の箱ができたら書き替える */   /* 曲のボタン: [ボタン, 元の文, ファイル名, 合成か] */
+  var oshita=null;
+  var kyokuB=function(par,moji,fn,gousei,kakeru){var b=el('button','otob',moji+otoShirushi(fn));b.addEventListener('click',function(ev){ev.stopPropagation();otoHajime();oshita={b:b,fn:fn,gousei:gousei,t:Date.now()};setTimeout(kakeru,30);mieru();});par.appendChild(b);kyokuBt.push([b,moji,fn]);};
+  var mieru=function(){if(!document.getElementById('otoIchiran')){clearInterval(o.tid);return;}
+    var c=OTO.ctx,st=!c?'まだ(音の箱が無い。どれかを押すと開く)':(c.state==='running'?'動いている':(c.state==='suspended'?'止まっている':c.state));
+    var naru=BGMS.src&&BGMS.src.buffer?(Object.keys(OTO.buf).filter(function(n){return OTO.buf[n]===BGMS.src.buffer;})[0]||'?'):(BGMS.id?'合成の曲':'なし');
+    jo.textContent='音: '+st+' / 鳴っている曲: '+naru+(S&&S.mute?' / 保存は音なし(一覧の間は鳴らす)':'');
+    kyokuBt.forEach(function(a){var b=a[0],x=a[1]+otoShirushi(a[2]);if(oshita&&oshita.b===b){
+        if(OTO.kind[a[2]]==='shippai')x=a[1]+' [失敗]';
+        else if((oshita.gousei&&BGMS.id&&!BGMS.src)||(BGMS.src&&BGMS.src.buffer&&OTO.buf[a[2]]===BGMS.src.buffer))x=a[1]+' [鳴っている]';
+        else if(BGMS.k)x=a[1]+(c&&c.state!=='running'?' [音の箱が止まっている]':' [読み中]');}
+      if(b.textContent!==x)b.textContent=x;});
+    seBt.forEach(function(a){var x=a[1]+otoShirushi(a[2]);if(a[0].textContent!==x)a[0].textContent=x;});};
   var gs={};Object.keys(SE).forEach(function(k){var g=SE[k].g;if(!gs[g]){gs[g]=el('div','otogumi');p.appendChild(el('h3',null,g));p.appendChild(gs[g]);}
-    var b=el('button','otob',SE[k].n+otoShirushi('se_'+k));b.addEventListener('click',function(ev){ev.stopPropagation();otoHajime();setTimeout(function(){OTO.last[k]=null;oto(k);},30);});gs[g].appendChild(b);});
-  if(typeof BGM!=='undefined'){p.appendChild(el('h3',null,'BGM'));var bg=el('div','otogumi');p.appendChild(bg);Object.keys(BGM).forEach(function(k){var b=el('button','otob',BGM[k].n+otoShirushi(bgmFileMei(k)));b.addEventListener('click',function(ev){ev.stopPropagation();otoHajime();setTimeout(function(){bgmKake(k,true,true);},30);});bg.appendChild(b);});
-    var st=el('button','otob','BGM を止める');st.addEventListener('click',function(ev){ev.stopPropagation();bgmKake(null);});bg.appendChild(st);}
-  var cl=el('button','otoclose','閉じる');cl.addEventListener('click',function(ev){ev.stopPropagation();if(typeof bgmKake==='function')bgmKake(null);o.remove();});p.appendChild(cl);
-  o.appendChild(p);document.body.appendChild(o);}
+    var b=el('button','otob',SE[k].n+otoShirushi('se_'+k));b.addEventListener('click',function(ev){ev.stopPropagation();otoHajime();setTimeout(function(){OTO.last[k]=null;oto(k);},30);});gs[g].appendChild(b);seBt.push([b,SE[k].n,'se_'+k]);});
+  if(typeof BGM!=='undefined'){p.appendChild(el('h3',null,'BGM'));var bg=el('div','otogumi');p.appendChild(bg);
+    Object.keys(OTO_BGM_F).forEach(function(k){var fn=OTO_BGM_F[k];if(OTO_ARU.indexOf(fn)<0)return;kyokuB(bg,fn.slice(4),fn,false,function(){bgmKake(k,true);});});
+    p.appendChild(el('h3',null,'BGM のつなぎ目(くり返しの切れ目の5秒前から)'));var tg=el('div','otogumi');p.appendChild(tg);
+    Object.keys(OTO_BGM_F).forEach(function(k){var fn=OTO_BGM_F[k];if(OTO_ARU.indexOf(fn)<0)return;kyokuB(tg,fn.slice(4)+' のつなぎ目',fn,false,function(){BGMS.k=null;BGMS.tsunagi=fn;bgmKake(k,true);});});
+    var st=el('button','otob','BGM を止める');st.addEventListener('click',function(ev){ev.stopPropagation();oshita=null;bgmKake(null);mieru();});bg.appendChild(st);}
+  var cl=el('button','otoclose','閉じる');cl.addEventListener('click',function(ev){ev.stopPropagation();clearInterval(o.tid);bgmKake(null);o.remove();
+    /* 閉じたら元に戻す: 起動の画面が残っていれば、音のあり・なしの選びに戻す。もう城の画面なら、保存の音あり・なしに戻して城の曲 */
+    OTO.ichiran=false;otoMute();var kd=document.querySelector('.kido');if(kd){kd.style.display='';OTO_MACHI=!!OTO.ichiranMachi;}else showHome();});p.appendChild(cl);
+  o.appendChild(p);document.body.appendChild(o);o.tid=setInterval(mieru,250);mieru();}
 /* 遊んだ人数を知るための Google アナリティクス(GA4)。体験版の時だけ使う。測定の番号(G-…)が空の間は、何も読み込まず何も送らない */
 var GA_ID='G-ENBHCBTB08';
 var GA_ON=TAIKEN&&/^G-[A-Z0-9]+$/.test(GA_ID);
@@ -4320,7 +4397,7 @@ function homeShura(n,ik){var k=el('div','hsk'),ok=shuraDekiru(n);
   k.appendChild(fu);k.appendChild(sh);k.nuri=nuri;return k;}
 function homeShuraWake(ik,s){var h=ik.querySelector('.hskw');if(!h){h=el('div','hskw');ik.appendChild(h);}h.textContent=s;h.classList.add('on');
   clearTimeout(h._t);h._t=setTimeout(function(){h.classList.remove('on');},2400);}
-function startBattle(n,shura){oto('shutsujin');bgmKake(STAGES[n-1].boss?'busho':(sokaiOf(n)?'sokai':'ikusa'));
+function startBattle(n,shura){oto('shutsujin');bgmKake(bgmBasho(n,!!shura&&shuraDekiru(n)));
   gaOkuru('stage_start',{stage:n});
   emakiInit();var st=sokaiOf(n)?sokaiSt(STAGES[n-1]):STAGES[n-1];G=null;layout();Object.keys(SIDE).forEach(loadSide);S.owned.forEach(loadUnit);if(n===1)loadUnit('ashigaru');loadArmy(armyOf(n));ieYomu();loadBg(st);ougiYomu(S.helper);ET.boss=bossOf(st)||BOSS.yoshimoto;if(st.boss)loadBoss(bimg(ET.boss.img));
   G={st:st,shura:!!shura&&shuraDekiru(n),mode:'play',units:[null,null,null,null,null,null,null,null],enemies:[],fx:[],dead:[],kills:0,kt:{all:0,fz:0,br:0,u:0,fp:0,at:0,ky:0,kn:0,tt:0,mt:0,uc:0,mk:0,mf:0},nextPick:10,pickGap:14,later:[],ougi:null,gauge:0,gmax:helperNeed(0),helpN:0,
@@ -6262,7 +6339,7 @@ function otoBtn(){var b=el('button','oto'),im=el('img');im.alt='';b.appendChild(
   function hyoji(){im.src='img/ui/'+(S.mute?'oto_nashi':'oto_ari')+'.png';if(b.setAttribute)b.setAttribute('aria-label',S.mute?'音を出す':'音を消す');}
   b.addEventListener('click',function(e){if(e&&e.stopPropagation)e.stopPropagation();otoKirikae();});hyoji();return b;}
 /* 音のあり・なしを切り替える(城の帯・一時停止の幕・戦の中の丸の、どれから押しても同じ)。音ありにした時は鳴らす支度もする(音なしで始めた人が、後から音ありにしても鳴るように) */
-function otoKirikae(){S.mute=!S.mute;save();if(!S.mute)otoHajime();otoMute();otoBtnNaosu();}
+function otoKirikae(){S.mute=!S.mute;save();if(!S.mute)otoHajime();otoMute();otoBtnNaosu();if(!S.mute&&BGMS.k&&!BGMS.src&&!BGMS.id)bgmKake(BGMS.k,true);}   /* 音なしの間は曲を読まないので、音を出すに替えた時に読む */
 function showPause(){
   if(!G||G.mode!=='play')return;
   holdEnd(false);G.mode='pause';quitArmed=false;
@@ -6885,7 +6962,7 @@ function musubiKazu(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');}
 var fudeYonda={};
 function fudeYomu(ji){if(fudeYonda[ji])return;fudeYonda[ji]=1;try{var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Yuji+Syuku&text='+encodeURIComponent(ji)+'&display=swap';document.head.appendChild(l);}catch(e){}}   /* 仮の筆文字(Yuji Syuku)を、要る字だけ読む。作字が届いたら外す */
 function musubiFude(){fudeYomu('天下泰平');}
-function showMusubi(next){var o=$('ovMusubi');o.innerHTML='';
+function showMusubi(next){var o=$('ovMusubi');o.innerHTML='';bgmKake('tenka');
   o.appendChild(el('div','sen'));
   var wa=el('div','wa'),h=el('h1');h.setAttribute('aria-label','天下泰平');
   var kari=function(){h.innerHTML='';h.className='kari';h.appendChild(document.createTextNode('天下'));h.appendChild(el('br'));h.appendChild(document.createTextNode('泰平'));musubiFude();};
@@ -6901,7 +6978,7 @@ function showMusubi(next){var o=$('ovMusubi');o.innerHTML='';
   var ic=musubiIchi();if(ic){var c=el('div');c.appendChild(el('span','la','一の家来'));var ke=el('span','ke'),kk=el('span','kao'),ki=el('img');ki.alt='';ki.src='img/ui/icon_'+ic.t+'.png';kk.appendChild(ki);ke.appendChild(kk);
     var n=el('span','n',UT[ic.t].name);n.appendChild(el('b',null,'Lv'+ic.l));ke.appendChild(n);c.appendChild(ke);kr.appendChild(c);}
   o.appendChild(kr);
-  var b=el('button','kettei tojiru','閉じる');b.onclick=function(){o.classList.remove('on');if(next)next();};o.appendChild(b);   /* 閉じるのはこのボタンだけ(Esc や外側では閉じない) */
+  var b=el('button','kettei tojiru','閉じる');b.onclick=function(){o.classList.remove('on');bgmKake('shiro');if(next)next();};o.appendChild(b);   /* 巻物を閉じたら城の曲へ戻す。閉じるのはこのボタンだけ(Esc や外側では閉じない) */
   o.classList.add('on');hikuiAwase();
 }
 /* 背の低い画面では詰めた形に(結びの巻物は輪を小さく)。出した時と、画面の大きさが変わった時に測る */
